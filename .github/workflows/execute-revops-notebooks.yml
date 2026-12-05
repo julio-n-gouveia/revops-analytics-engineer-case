@@ -49,8 +49,7 @@ jobs:
 
       - name: Execute Gold modeling notebook
         run: |
-          jupyter nbconvert --to notebook --execute --inplace \\
-            --ExecutePreprocessor.timeout=600 notebooks/03_gold_modeling.ipynb
+          jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/03_gold_modeling.ipynb
 
       - name: Validate executed notebooks and source integrity
         run: |
