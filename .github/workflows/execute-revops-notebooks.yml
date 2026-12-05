@@ -50,6 +50,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import nbformat
+          import duckdb
 
           notebook_paths = [
               Path("EDA.ipynb"),
@@ -74,6 +75,24 @@ jobs:
               assert not unexecuted, f"{path}: unexecuted code cells: {unexecuted}"
               print(f"{path}: {len(code_cells)} code cells executed; notebook valid.")
 
+          database = duckdb.connect("data/warehouse/innovatech.duckdb", read_only=True)
+          schemas = {
+              row[0] for row in database.execute("""
+                  SELECT schema_name
+                  FROM information_schema.schemata
+                  WHERE schema_name IN ('bronze', 'silver', 'gold')
+              """).fetchall()
+          }
+          assert schemas == {"bronze", "silver", "gold"}, schemas
+          view_definitions = database.execute("""
+              SELECT view_definition
+              FROM information_schema.views
+              WHERE table_schema IN ('bronze', 'silver')
+          """).fetchall()
+          assert len(view_definitions) == 9
+          assert all("/home/runner/" not in row[0] for row in view_definitions)
+          database.close()
+          print("DuckDB file reopens; Bronze, Silver and Gold schemas exist; 9 views use portable relative paths.")
           print("Checking that Bronze and Silver files were not modified by execution.")
           PY
           git diff --exit-code -- data/bronze data/silver
