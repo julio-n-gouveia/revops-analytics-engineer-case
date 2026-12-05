@@ -1,0 +1,99 @@
+name: Execute RevOps notebooks
+
+on:
+  push:
+    branches:
+      - data-modeling
+    paths:
+      - "EDA.ipynb"
+      - "notebooks/02_duckdb_modeling.ipynb"
+      - "requirements.txt"
+      - ".github/workflows/execute-revops-notebooks.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  execute-notebooks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out modeling branch
+        uses: actions/checkout@v4
+        with:
+          ref: data-modeling
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install project dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m ipykernel install --user --name python3 --display-name "Python 3"
+
+      - name: Execute EDA and Silver notebook
+        run: |
+          jupyter nbconvert --to notebook --execute --inplace \
+            --ExecutePreprocessor.timeout=600 EDA.ipynb
+
+      - name: Execute DuckDB notebook
+        run: |
+          jupyter nbconvert --to notebook --execute --inplace \
+            --ExecutePreprocessor.timeout=600 notebooks/02_duckdb_modeling.ipynb
+
+      - name: Validate executed notebooks and source integrity
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import nbformat
+
+          notebook_paths = [
+              Path("EDA.ipynb"),
+              Path("notebooks/02_duckdb_modeling.ipynb"),
+          ]
+
+          for path in notebook_paths:
+              notebook = nbformat.read(path, as_version=4)
+              nbformat.validate(notebook)
+              code_cells = [cell for cell in notebook.cells if cell.cell_type == "code"]
+              errors = [
+                  (index, output.get("ename"), output.get("evalue"))
+                  for index, cell in enumerate(notebook.cells)
+                  for output in cell.get("outputs", [])
+                  if output.output_type == "error"
+              ]
+              unexecuted = [
+                  index for index, cell in enumerate(notebook.cells)
+                  if cell.cell_type == "code" and cell.execution_count is None
+              ]
+              assert not errors, f"{path}: execution errors: {errors}"
+              assert not unexecuted, f"{path}: unexecuted code cells: {unexecuted}"
+              print(f"{path}: {len(code_cells)} code cells executed; notebook valid.")
+
+          print("Checking that Bronze and Silver files were not modified by execution.")
+          PY
+          git diff --exit-code -- data/bronze data/silver
+
+      - name: Save executed notebook outputs to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add EDA.ipynb notebooks/02_duckdb_modeling.ipynb
+          if git diff --cached --quiet; then
+            echo "No notebook output changes to commit."
+          else
+            git commit -m "Save executed EDA and DuckDB notebook outputs"
+            git push origin HEAD:data-modeling
+          fi
+
+      - name: Upload DuckDB database artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: innovatech-duckdb
+          path: data/warehouse/innovatech.duckdb
+          if-no-files-found: error
+          retention-days: 14
