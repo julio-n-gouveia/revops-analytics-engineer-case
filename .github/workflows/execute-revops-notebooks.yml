@@ -7,6 +7,8 @@ on:
     paths:
       - "EDA.ipynb"
       - "notebooks/02_duckdb_modeling.ipynb"
+      - "notebooks/03_gold_modeling.ipynb"
+      - "models/gold/**"
       - "requirements.txt"
       - ".github/workflows/execute-revops-notebooks.yml"
 
@@ -45,6 +47,11 @@ jobs:
           jupyter nbconvert --to notebook --execute --inplace \
             --ExecutePreprocessor.timeout=600 notebooks/02_duckdb_modeling.ipynb
 
+      - name: Execute Gold modeling notebook
+        run: |
+          jupyter nbconvert --to notebook --execute --inplace \\
+            --ExecutePreprocessor.timeout=600 notebooks/03_gold_modeling.ipynb
+
       - name: Validate executed notebooks and source integrity
         run: |
           python - <<'PY'
@@ -55,6 +62,7 @@ jobs:
           notebook_paths = [
               Path("EDA.ipynb"),
               Path("notebooks/02_duckdb_modeling.ipynb"),
+              Path("notebooks/03_gold_modeling.ipynb"),
           ]
 
           for path in notebook_paths:
@@ -91,8 +99,36 @@ jobs:
           """).fetchall()
           assert len(view_definitions) == 9
           assert all("/home/runner/" not in row[0] for row in view_definitions)
+
+          gold_tables = [row[0] for row in database.execute("""
+              SELECT table_name
+              FROM information_schema.tables
+              WHERE table_schema = 'gold' AND table_type = 'BASE TABLE'
+              ORDER BY table_name
+          """).fetchall()]
+          expected_gold_tables = [
+              "dim_date", "dim_deal", "dim_owner", "dim_quarter",
+              "fact_deals", "fact_pipeline_snapshot", "fact_targets",
+          ]
+          assert gold_tables == expected_gold_tables, gold_tables
+
+          expected_gold_rows = {
+              "fact_deals": 700,
+              "fact_pipeline_snapshot": 8321,
+              "fact_targets": 104,
+          }
+          for table_name, expected_rows in expected_gold_rows.items():
+              observed_rows = database.execute(
+                  f"SELECT COUNT(*) FROM gold.{table_name}"
+              ).fetchone()[0]
+              assert observed_rows == expected_rows, (table_name, observed_rows, expected_rows)
+
+          eligible_targets = database.execute("""
+              SELECT COUNT(*) FROM gold.fact_targets WHERE eligible_official_target
+          """).fetchone()[0]
+          assert eligible_targets == 0, eligible_targets
           database.close()
-          print("DuckDB file reopens; Bronze, Silver and Gold schemas exist; 9 views use portable relative paths.")
+          print("DuckDB file reopens; Bronze/Silver views and all 7 Gold tables are valid.")
           print("Checking that Bronze and Silver files were not modified by execution.")
           PY
           git diff --exit-code -- data/bronze data/silver
@@ -101,7 +137,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add EDA.ipynb notebooks/02_duckdb_modeling.ipynb
+          git add EDA.ipynb notebooks/02_duckdb_modeling.ipynb notebooks/03_gold_modeling.ipynb
           if git diff --cached --quiet; then
             echo "No notebook output changes to commit."
           else
