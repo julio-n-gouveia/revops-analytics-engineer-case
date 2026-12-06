@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local DuckDB warehouse
+data/warehouse/
+*.duckdb
+*.duckdb.wal
+
+# OS/editor
+.DS_Store
+Thumbs.db
