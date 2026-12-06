@@ -45,24 +45,19 @@ jobs:
         run: python -m pytest -q
       - name: Execute Data Profiling and Quality notebook
         run: |
-          jupyter nbconvert --to notebook --execute --inplace \\
-            --ExecutePreprocessor.timeout=600 notebooks/01_data_profiling_quality.ipynb
+          jupyter nbconvert --to notebook --execute --inplace  --ExecutePreprocessor.timeout=600 notebooks/01_data_profiling_quality.ipynb
       - name: Execute DuckDB modeling notebook
         run: |
-          jupyter nbconvert --to notebook --execute --inplace \\
-            --ExecutePreprocessor.timeout=600 notebooks/02_duckdb_modeling.ipynb
+          jupyter nbconvert --to notebook --execute --inplace  --ExecutePreprocessor.timeout=600 notebooks/02_duckdb_modeling.ipynb
       - name: Execute Gold modeling notebook
         run: |
-          jupyter nbconvert --to notebook --execute --inplace \\
-            --ExecutePreprocessor.timeout=600 notebooks/03_gold_modeling.ipynb
+          jupyter nbconvert --to notebook --execute --inplace  --ExecutePreprocessor.timeout=600 notebooks/03_gold_modeling.ipynb
       - name: Execute Forecast Bridge notebook
         run: |
-          jupyter nbconvert --to notebook --execute --inplace \\
-            --ExecutePreprocessor.timeout=600 notebooks/04_business_analysis.ipynb
+          jupyter nbconvert --to notebook --execute --inplace  --ExecutePreprocessor.timeout=600 notebooks/04_business_analysis.ipynb
       - name: Execute Funnel Conversion and Stage Aging notebook
         run: |
-          jupyter nbconvert --to notebook --execute --inplace \\
-            --ExecutePreprocessor.timeout=600 notebooks/05_funnel_conversion_stage_aging.ipynb
+          jupyter nbconvert --to notebook --execute --inplace  --ExecutePreprocessor.timeout=600 notebooks/05_funnel_conversion_stage_aging.ipynb
       - name: Validate notebooks, warehouse and source integrity
         run: |
           python - <<'PY'
