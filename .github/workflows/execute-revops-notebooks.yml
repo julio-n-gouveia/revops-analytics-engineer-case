@@ -8,6 +8,7 @@ on:
       - "EDA.ipynb"
       - "notebooks/02_duckdb_modeling.ipynb"
       - "notebooks/03_gold_modeling.ipynb"
+      - "notebooks/04_business_analysis.ipynb"
       - "models/gold/**"
       - "requirements.txt"
       - ".github/workflows/execute-revops-notebooks.yml"
@@ -51,6 +52,10 @@ jobs:
         run: |
           jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/03_gold_modeling.ipynb
 
+      - name: Execute Business Analysis notebook
+        run: |
+          jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/04_business_analysis.ipynb
+
       - name: Validate executed notebooks and source integrity
         run: |
           python - <<'PY'
@@ -62,6 +67,7 @@ jobs:
               Path("EDA.ipynb"),
               Path("notebooks/02_duckdb_modeling.ipynb"),
               Path("notebooks/03_gold_modeling.ipynb"),
+              Path("notebooks/04_business_analysis.ipynb"),
           ]
 
           for path in notebook_paths:
@@ -122,6 +128,8 @@ jobs:
               ).fetchone()[0]
               assert observed_rows == expected_rows, (table_name, observed_rows, expected_rows)
 
+          # Fail-closed policy flag: build_quality_flags.py currently sets this to 0
+          # pending business approval; this is not a data-derived invalidity test.
           eligible_targets = database.execute("""
               SELECT COUNT(*) FROM gold.fact_targets WHERE eligible_official_target
           """).fetchone()[0]
@@ -136,7 +144,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add EDA.ipynb notebooks/02_duckdb_modeling.ipynb notebooks/03_gold_modeling.ipynb
+          git add EDA.ipynb notebooks/02_duckdb_modeling.ipynb notebooks/03_gold_modeling.ipynb notebooks/04_business_analysis.ipynb
           if git diff --cached --quiet; then
             echo "No notebook output changes to commit."
           else
