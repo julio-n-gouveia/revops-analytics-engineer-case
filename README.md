@@ -8,7 +8,7 @@ English-language review edition for Lean Layer | Innovatech.
 2. **Commercial flow:** Negotiation accounted for 100/104 observed losses; 87 of 187 resolved Negotiation exits were won (46.5%). Prospecting had the longest estimated median completed-stage duration (21–34 days). Loss causes require operational evidence.
 3. **Q2:** as of March 31, 2025, 76 recent due deals total 4,251,979 (3.18x hypothetical target), 77.9% of value early stage. Conditional forecast 1,127,401 versus hypothetical target 1,335,541 (84.4%; gap 208,140). Review 27 recent late-stage deals, starting with nine due negotiations. Preserve baseline acquisition and reassess the residual gap before increasing investment.
 
-Read the [one-page executive summary](docs/executive-summary.md) first. The detailed evidence follows below. Q2 is a reconstructed historical forecast, not a current pipeline.
+Read the [visual executive summary](docs/executive-summary.html) first, or review its [Markdown source](docs/executive-summary.md). The detailed evidence follows below. Q2 is a reconstructed historical forecast, not a current pipeline.
 
 ## Reproducible data model and analysis
 
