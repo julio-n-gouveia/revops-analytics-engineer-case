@@ -16,7 +16,7 @@ Investigar por que o forecast de bookings de Q1 ficou 18% abaixo do esperado, co
 
 Data Engineering está **aprovado com restrições para modelagem e uso analítico**. Isso não certifica a semântica comercial de bookings, forecast, target ou moeda.
 
-### Business Analytics — Q1 2025
+### Business Analytics — Q1 e Q2 2025
 **BA 01 — Forecast Bridge**
 - 22 bookings proxy em Q1 2025: 949.347.
 - 85 oportunidades estavam previstas para fechar em Q1 na fotografia de 30/12/2024.
@@ -36,12 +36,23 @@ Data Engineering está **aprovado com restrições para modelagem e uso analíti
 
 A principal concentração de perdas está em Negotiation. Prospecting consome mais tempo entre episódios concluídos. A defasagem dos snapshots impede tratar a distribuição de oportunidades abertas como pipeline atual.
 
+**BA 03 — Q2 Forecast & Action Plan**
+- Corte: 31/03/2025; forecast reconstruído sem observações futuras.
+- Target hipotético: 1.335.541 (base individual Q1 2024 × 1,15^5).
+- 76 negócios previstos para Q2, 4.251.979 de valor bruto, cobertura 3,18x; 77,9% do valor em estágios iniciais.
+- Forecast condicional: 1.127.401 (508.533 due + 358.349 outros existentes recentes + 260.518 novos negócios esperados); 84,4% de atingimento e gap 208.140.
+- 27 negócios recentes em Proposal/Negotiation, valor 1.570.256. Cenário de +15 p.p. de fechamento no período: incremento 235.538; não é efeito causal validado.
+- Prioridade: negociação, motivos de perda, aceleração de propostas e governança; manter aquisição habitual e avaliar investimento incremental após revisão do gap.
+- Backtest exploratório expanding-window com três holdouts; sem validação de target oficial ou garantia de desempenho.
+
+Business Analysis documentada com restrições; execução CI deve ser confirmada. As hipóteses de causa operacional permanecem abertas. Consulte [notebook 06](notebooks/06_q2_forecast_action_plan.ipynb).
+
 ## Estrutura
 \`\`\`text
 data/                 # Bronze, Silver e warehouse local
 docs/                 # Arquitetura e evidências de Business Analytics
 models/gold/          # SQL do modelo dimensional
-notebooks/            # 01 Profiling, 02 DuckDB, 03 Gold, 04 Forecast, 05 Funnel/Aging
+notebooks/            # 01 Profiling, 02 DuckDB, 03 Gold, 04 Forecast, 05 Funnel/Aging, 06 Q2 Forecast/Actions
 scripts/              # Transformações repetíveis
 src/revops_analytics/ # Lógica Python reutilizável
 tests/                # Contratos e reconciliações
@@ -53,10 +64,10 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 \`\`\`
 
-Execute os notebooks na ordem 01 a 05. O GitHub Actions executa os notebooks, valida testes e salva outputs.
+Execute os notebooks na ordem 01 a 06. O GitHub Actions executa os notebooks, valida testes e salva outputs.
 
 ## Próxima etapa
-Investigar motivos de perda em Negotiation e validar dados operacionais de atividade, cadência e SLA. Depois, consolidar a narrativa executiva e construir o dashboard.
+Data Storytelling: consolidar as três respostas, evidências, limitações e ações na narrativa executiva. Validar motivos de perda, atividades, cadência e SLA quando os dados operacionais estiverem disponíveis.
 
 ## Limitações
 - Valores sem moeda documentada.
