@@ -3,14 +3,19 @@ name: Execute RevOps notebooks
 on:
   push:
     branches:
+      - main
       - data-modeling
+      - project-architecture-business-analysis
     paths:
-      - "EDA.ipynb"
-      - "notebooks/02_duckdb_modeling.ipynb"
-      - "notebooks/03_gold_modeling.ipynb"
-      - "notebooks/04_business_analysis.ipynb"
+      - "notebooks/**"
+      - "src/**"
+      - "tests/**"
+      - "scripts/**"
       - "models/gold/**"
       - "requirements.txt"
+      - ".gitignore"
+      - "README.md"
+      - "docs/**"
       - ".github/workflows/execute-revops-notebooks.yml"
 
 permissions:
@@ -19,12 +24,12 @@ permissions:
 jobs:
   execute-notebooks:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
-      - name: Check out modeling branch
+      - name: Check out the pushed branch
         uses: actions/checkout@v4
         with:
-          ref: data-modeling
+          ref: ${{ github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -38,25 +43,30 @@ jobs:
           python -m pip install -r requirements.txt
           python -m ipykernel install --user --name python3 --display-name "Python 3"
 
-      - name: Execute EDA and Silver notebook
+      - name: Run automated analysis tests
+        run: python -m pytest -q
+
+      - name: Execute Data Profiling and Quality notebook
         run: |
           jupyter nbconvert --to notebook --execute --inplace \
-            --ExecutePreprocessor.timeout=600 EDA.ipynb
+            --ExecutePreprocessor.timeout=600 notebooks/01_data_profiling_quality.ipynb
 
-      - name: Execute DuckDB notebook
+      - name: Execute DuckDB modeling notebook
         run: |
           jupyter nbconvert --to notebook --execute --inplace \
             --ExecutePreprocessor.timeout=600 notebooks/02_duckdb_modeling.ipynb
 
       - name: Execute Gold modeling notebook
         run: |
-          jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/03_gold_modeling.ipynb
+          jupyter nbconvert --to notebook --execute --inplace \
+            --ExecutePreprocessor.timeout=600 notebooks/03_gold_modeling.ipynb
 
       - name: Execute Business Analysis notebook
         run: |
-          jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/04_business_analysis.ipynb
+          jupyter nbconvert --to notebook --execute --inplace \
+            --ExecutePreprocessor.timeout=600 notebooks/04_business_analysis.ipynb
 
-      - name: Validate executed notebooks and source integrity
+      - name: Validate notebooks, warehouse and source integrity
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -64,7 +74,7 @@ jobs:
           import duckdb
 
           notebook_paths = [
-              Path("EDA.ipynb"),
+              Path("notebooks/01_data_profiling_quality.ipynb"),
               Path("notebooks/02_duckdb_modeling.ipynb"),
               Path("notebooks/03_gold_modeling.ipynb"),
               Path("notebooks/04_business_analysis.ipynb"),
@@ -88,7 +98,10 @@ jobs:
               assert not unexecuted, f"{path}: unexecuted code cells: {unexecuted}"
               print(f"{path}: {len(code_cells)} code cells executed; notebook valid.")
 
-          database = duckdb.connect("data/warehouse/innovatech.duckdb", read_only=True)
+          database_path = Path("data/warehouse/innovatech.duckdb")
+          assert database_path.exists(), "DuckDB warehouse was not created."
+          database = duckdb.connect(str(database_path), read_only=True)
+
           schemas = {
               row[0] for row in database.execute("""
                   SELECT schema_name
@@ -97,6 +110,7 @@ jobs:
               """).fetchall()
           }
           assert schemas == {"bronze", "silver", "gold"}, schemas
+
           view_definitions = database.execute("""
               SELECT view_definition
               FROM information_schema.views
@@ -128,28 +142,26 @@ jobs:
               ).fetchone()[0]
               assert observed_rows == expected_rows, (table_name, observed_rows, expected_rows)
 
-          # Fail-closed policy flag: build_quality_flags.py currently sets this to 0
-          # pending business approval; this is not a data-derived invalidity test.
           eligible_targets = database.execute("""
               SELECT COUNT(*) FROM gold.fact_targets WHERE eligible_official_target
           """).fetchone()[0]
           assert eligible_targets == 0, eligible_targets
           database.close()
-          print("DuckDB file reopens; Bronze/Silver views and all 7 Gold tables are valid.")
-          print("Checking that Bronze and Silver files were not modified by execution.")
+
+          print("DuckDB reopened; Bronze/Silver views and all seven Gold tables are valid.")
           PY
           git diff --exit-code -- data/bronze data/silver
 
-      - name: Save executed notebook outputs to the branch
+      - name: Save executed notebook outputs to the pushed branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add EDA.ipynb notebooks/02_duckdb_modeling.ipynb notebooks/03_gold_modeling.ipynb notebooks/04_business_analysis.ipynb
+          git add notebooks/01_data_profiling_quality.ipynb notebooks/02_duckdb_modeling.ipynb notebooks/03_gold_modeling.ipynb notebooks/04_business_analysis.ipynb
           if git diff --cached --quiet; then
             echo "No notebook output changes to commit."
           else
-            git commit -m "Save executed EDA and DuckDB notebook outputs"
-            git push origin HEAD:data-modeling
+            git commit -m "Save executed project notebooks"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
       - name: Upload DuckDB database artifact
