@@ -22,7 +22,7 @@ Data Engineering está **aprovado com restrições para modelagem e uso analíti
 - 85 oportunidades estavam previstas para fechar em Q1 na fotografia de 30/12/2024.
 - 66 (77,6%) estavam em Prospecting ou Qualification.
 - Apenas 8 dos 22 bookings vieram da coorte inicial.
-- 14 bookings (69,8%) vieram de fora da coorte inicial.
+- 14 bookings vieram de fora da coorte inicial (69,8% do valor realizado).
 - Quatro oportunidades Best Case em Negotiation foram marcadas como Closed Lost.
 - Sete oportunidades abertas tiveram close_date movida para depois de Q1.
 
@@ -45,14 +45,23 @@ A principal concentração de perdas está em Negotiation. Prospecting consome m
 - Prioridade: negociação, motivos de perda, aceleração de propostas e governança; manter aquisição habitual e avaliar investimento incremental após revisão do gap.
 - Backtest exploratório expanding-window com três holdouts; sem validação de target oficial ou garantia de desempenho.
 
-Business Analysis documentada com restrições; execução CI deve ser confirmada. As hipóteses de causa operacional permanecem abertas. Consulte [notebook 06](notebooks/06_q2_forecast_action_plan.ipynb).
+Business Analysis documentada com restrições. Na execução 47664970522, os seis notebooks e o warehouse passaram; o push de outputs falhou por concorrência na branch. As hipóteses de causa operacional permanecem abertas. Consulte [notebook 06](notebooks/06_q2_forecast_action_plan.ipynb).
+
+### Logical Thinking Process — diagnóstico e proposta de mudança
+
+- [Documentação completa do LTP](docs/ltp/README.md): linha de raciocínio, evidências, IO Map, CRT, EC, FRT, NBR, PRT estratégica e técnica, EST, CLR e decisões.
+- [Blueprint HubSpot](docs/ltp/hubspot-blueprint.md): integração, contrato de propriedades, critérios RFI, Deal Health, workflows, forecast, enablement, piloto e rollback.
+- [Notebook 07](notebooks/07_ltp_revenue_architecture.ipynb): dez diagramas reproduzíveis em Python/Matplotlib, a partir de [especificações JSON](docs/ltp/trees.json); os mesmos diagramas estão no Markdown em Mermaid.
+- [Handoff do dashboard](docs/business-analysis/dashboard-brief.md): métricas, granularidade, filtros, fontes e critérios de aceite.
+
+Recomendação: recuperar receita próxima ao fechamento e investigar a governança sistêmica antes de ampliar aquisição. H2 é hipótese de causa crítica, não diagnóstico causal comprovado. A implementação HubSpot é proposta, sem alteração de CRM.
 
 ## Estrutura
 \`\`\`text
 data/                 # Bronze, Silver e warehouse local
 docs/                 # Arquitetura e evidências de Business Analytics
 models/gold/          # SQL do modelo dimensional
-notebooks/            # 01 Profiling, 02 DuckDB, 03 Gold, 04 Forecast, 05 Funnel/Aging, 06 Q2 Forecast/Actions
+notebooks/            # 01 Profiling, 02 DuckDB, 03 Gold, 04 Forecast, 05 Funnel/Aging, 06 Q2 Forecast/Actions, 07 LTP
 scripts/              # Transformações repetíveis
 src/revops_analytics/ # Lógica Python reutilizável
 tests/                # Contratos e reconciliações
@@ -64,7 +73,7 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 \`\`\`
 
-Execute os notebooks na ordem 01 a 06. O GitHub Actions executa os notebooks, valida testes e salva outputs.
+Execute os notebooks na ordem 01 a 07. O GitHub Actions executa os notebooks, valida testes e salva outputs.
 
 ## Próxima etapa
 Data Storytelling: consolidar as três respostas, evidências, limitações e ações na narrativa executiva. Validar motivos de perda, atividades, cadência e SLA quando os dados operacionais estiverem disponíveis.
