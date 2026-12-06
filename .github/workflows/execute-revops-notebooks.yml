@@ -58,6 +58,9 @@ jobs:
       - name: Execute Funnel Conversion and Stage Aging notebook
         run: |
           jupyter nbconvert --to notebook --execute --inplace  --ExecutePreprocessor.timeout=600 notebooks/05_funnel_conversion_stage_aging.ipynb
+      - name: Execute Q2 forecast and action plan notebook
+        run: |
+          jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/06_q2_forecast_action_plan.ipynb
       - name: Validate notebooks, warehouse and source integrity
         run: |
           python - <<'PY'
@@ -70,6 +73,7 @@ jobs:
               Path("notebooks/03_gold_modeling.ipynb"),
               Path("notebooks/04_business_analysis.ipynb"),
               Path("notebooks/05_funnel_conversion_stage_aging.ipynb"),
+              Path("notebooks/06_q2_forecast_action_plan.ipynb"),
           ]
           for path in notebook_paths:
               notebook = nbformat.read(path, as_version=4)
@@ -128,7 +132,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add notebooks/01_data_profiling_quality.ipynb notebooks/02_duckdb_modeling.ipynb notebooks/03_gold_modeling.ipynb notebooks/04_business_analysis.ipynb notebooks/05_funnel_conversion_stage_aging.ipynb
+          git add notebooks/01_data_profiling_quality.ipynb notebooks/02_duckdb_modeling.ipynb notebooks/03_gold_modeling.ipynb notebooks/04_business_analysis.ipynb notebooks/05_funnel_conversion_stage_aging.ipynb notebooks/06_q2_forecast_action_plan.ipynb
           if git diff --cached --quiet; then
             echo "No notebook output changes to commit."
           else
