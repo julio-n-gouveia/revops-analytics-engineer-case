@@ -30,7 +30,7 @@ jobs:
       - name: Check out the pushed branch
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.ref_name }}
+          ref: ${{ github.ref_name }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -133,7 +133,7 @@ jobs:
             echo "No notebook output changes to commit."
           else
             git commit -m "Save executed project notebooks"
-            git push origin "HEAD:\${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
       - name: Upload DuckDB database artifact
         uses: actions/upload-artifact@v4
