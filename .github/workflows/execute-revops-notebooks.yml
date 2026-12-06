@@ -19,6 +19,10 @@ on:
       - "docs/**"
       - ".github/workflows/execute-revops-notebooks.yml"
 
+concurrency:
+  group: revops-notebooks-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -30,7 +34,7 @@ jobs:
       - name: Check out the pushed branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.sha }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -61,6 +65,9 @@ jobs:
       - name: Execute Q2 forecast and action plan notebook
         run: |
           jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/06_q2_forecast_action_plan.ipynb
+      - name: Execute LTP visual notebook
+        run: |
+          jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 notebooks/07_ltp_revenue_architecture.ipynb
       - name: Validate notebooks, warehouse and source integrity
         run: |
           python - <<'PY'
@@ -74,6 +81,7 @@ jobs:
               Path("notebooks/04_business_analysis.ipynb"),
               Path("notebooks/05_funnel_conversion_stage_aging.ipynb"),
               Path("notebooks/06_q2_forecast_action_plan.ipynb"),
+              Path("notebooks/07_ltp_revenue_architecture.ipynb"),
           ]
           for path in notebook_paths:
               notebook = nbformat.read(path, as_version=4)
@@ -92,6 +100,11 @@ jobs:
               assert not errors, f"{path}: execution errors: {errors}"
               assert not unexecuted, f"{path}: unexecuted code cells: {unexecuted}"
               print(f"{path}: {len(code_cells)} code cells executed; notebook valid.")
+          ltp = nbformat.read("notebooks/07_ltp_revenue_architecture.ipynb", as_version=4)
+          diagrams = [out for cell in ltp.cells if cell.cell_type == "code"
+                      for out in cell.get("outputs", [])
+                      if "image/png" in out.get("data", {})]
+          assert len(diagrams) == 10, f"Expected 10 rendered LTP diagrams, got {len(diagrams)}"
           database_path = Path("data/warehouse/innovatech.duckdb")
           assert database_path.exists(), "DuckDB warehouse was not created."
           database = duckdb.connect(str(database_path), read_only=True)
@@ -128,17 +141,13 @@ jobs:
           database.close()
           PY
           git diff --exit-code -- data/bronze data/silver
-      - name: Save executed notebook outputs to the pushed branch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add notebooks/01_data_profiling_quality.ipynb notebooks/02_duckdb_modeling.ipynb notebooks/03_gold_modeling.ipynb notebooks/04_business_analysis.ipynb notebooks/05_funnel_conversion_stage_aging.ipynb notebooks/06_q2_forecast_action_plan.ipynb
-          if git diff --cached --quiet; then
-            echo "No notebook output changes to commit."
-          else
-            git commit -m "Save executed project notebooks"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
+      - name: Upload validated notebooks
+        uses: actions/upload-artifact@v4
+        with:
+          name: executed-revops-notebooks
+          path: notebooks/*.ipynb
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload DuckDB database artifact
         uses: actions/upload-artifact@v4
         with:
@@ -146,3 +155,20 @@ jobs:
           path: data/warehouse/innovatech.duckdb
           if-no-files-found: error
           retention-days: 14
+      - name: Save executed notebook outputs to the pushed branch
+        run: |
+          # Never overwrite changes from a newer commit or force-push.
+          git fetch origin "${GITHUB_REF_NAME}"
+          if [ "$(git rev-parse FETCH_HEAD)" != "${GITHUB_SHA}" ]; then
+            echo "::notice::Branch advanced; validated outputs are available as artifacts."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add notebooks/*.ipynb
+          if git diff --cached --quiet; then
+            echo "No notebook output changes to commit."
+          else
+            git commit -m "Save executed project notebooks"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
