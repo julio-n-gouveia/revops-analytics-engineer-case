@@ -25,7 +25,7 @@ Publicar um modelo analítico reproduzível para o case RevOps / Innovatech. As 
 5. `fact_deals` e `fact_pipeline_snapshot` têm grãos diferentes e não devem ser unidos para somar medidas sem agregação prévia.
 6. `deal_amount_reported` não é automaticamente bookings. A data de fechamento reportada não é automaticamente uma data de fechamento realizado.
 7. O valor de pipeline em snapshots é semi-aditivo: pode ser agregado entre oportunidades na mesma data, mas não somado ao longo de várias datas.
-8. `fact_targets` preserva `eligible_official_target`. Os registros não elegíveis não podem compor o denominador de atingimento oficial.
+8. `fact_targets` preserva `eligible_official_target`. No checkpoint atual, `scripts/build_quality_flags.py` define essa flag como constante `0` para todas as linhas. Isso é uma trava conservadora (fail-closed) até haver política comercial aprovada; não significa que a validação tenha concluído que todas as metas são inválidas. A cobertura de função (`role_coverage`) é calculada separadamente e não aprova, por si só, uma meta. Não use as metas em atingimento oficial até validar moeda, regra de atribuição e elegibilidade.
 9. E-mails de responsáveis não são publicados em Gold porque não são necessários às análises deste case.
 
 ## Relacionamentos
@@ -48,3 +48,8 @@ Publicar um modelo analítico reproduzível para o case RevOps / Innovatech. As 
 ## Execução
 
 O notebook `notebooks/03_gold_modeling.ipynb` executa o SQL, valida granularidade, chaves, integridade referencial, reconciliação e demonstra o risco de fan-out. O SQL é idempotente e não modifica Bronze ou Silver.
+
+
+## Nota sobre a flag de elegibilidade das metas
+
+A flag `eligible_official_target` está bloqueada por padrão no script atual. Ela não é derivada de `role_coverage`; portanto, 104 flags falsas não devem ser descritas como 104 metas reprovadas pela qualidade. A cobertura calculada separadamente é 94 integral, 4 parcial, 4 posterior e 2 anterior. A aprovação oficial depende de uma regra de negócio ainda não documentada.
