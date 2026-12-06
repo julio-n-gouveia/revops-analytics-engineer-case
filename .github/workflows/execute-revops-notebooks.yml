@@ -6,6 +6,7 @@ on:
       - main
       - data-modeling
       - project-architecture-business-analysis
+      - business-analysis-funnel-aging
     paths:
       - "notebooks/**"
       - "src/**"
@@ -30,56 +31,46 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: "pip"
-
       - name: Install project dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
           python -m ipykernel install --user --name python3 --display-name "Python 3"
-
       - name: Run automated analysis tests
         run: python -m pytest -q
-
       - name: Execute Data Profiling and Quality notebook
         run: |
-          jupyter nbconvert --to notebook --execute --inplace \
-            --ExecutePreprocessor.timeout=600 notebooks/01_data_profiling_quality.ipynb
-
+          jupyter nbconvert --to notebook --execute --inplace  --ExecutePreprocessor.timeout=600 notebooks/01_data_profiling_quality.ipynb
       - name: Execute DuckDB modeling notebook
         run: |
-          jupyter nbconvert --to notebook --execute --inplace \
-            --ExecutePreprocessor.timeout=600 notebooks/02_duckdb_modeling.ipynb
-
+          jupyter nbconvert --to notebook --execute --inplace  --ExecutePreprocessor.timeout=600 notebooks/02_duckdb_modeling.ipynb
       - name: Execute Gold modeling notebook
         run: |
-          jupyter nbconvert --to notebook --execute --inplace \
-            --ExecutePreprocessor.timeout=600 notebooks/03_gold_modeling.ipynb
-
-      - name: Execute Business Analysis notebook
+          jupyter nbconvert --to notebook --execute --inplace  --ExecutePreprocessor.timeout=600 notebooks/03_gold_modeling.ipynb
+      - name: Execute Forecast Bridge notebook
         run: |
-          jupyter nbconvert --to notebook --execute --inplace \
-            --ExecutePreprocessor.timeout=600 notebooks/04_business_analysis.ipynb
-
+          jupyter nbconvert --to notebook --execute --inplace  --ExecutePreprocessor.timeout=600 notebooks/04_business_analysis.ipynb
+      - name: Execute Funnel Conversion and Stage Aging notebook
+        run: |
+          jupyter nbconvert --to notebook --execute --inplace  --ExecutePreprocessor.timeout=600 notebooks/05_funnel_conversion_stage_aging.ipynb
       - name: Validate notebooks, warehouse and source integrity
         run: |
           python - <<'PY'
           from pathlib import Path
           import nbformat
           import duckdb
-
           notebook_paths = [
               Path("notebooks/01_data_profiling_quality.ipynb"),
               Path("notebooks/02_duckdb_modeling.ipynb"),
               Path("notebooks/03_gold_modeling.ipynb"),
               Path("notebooks/04_business_analysis.ipynb"),
+              Path("notebooks/05_funnel_conversion_stage_aging.ipynb"),
           ]
-
           for path in notebook_paths:
               notebook = nbformat.read(path, as_version=4)
               nbformat.validate(notebook)
@@ -97,73 +88,53 @@ jobs:
               assert not errors, f"{path}: execution errors: {errors}"
               assert not unexecuted, f"{path}: unexecuted code cells: {unexecuted}"
               print(f"{path}: {len(code_cells)} code cells executed; notebook valid.")
-
           database_path = Path("data/warehouse/innovatech.duckdb")
           assert database_path.exists(), "DuckDB warehouse was not created."
           database = duckdb.connect(str(database_path), read_only=True)
-
           schemas = {
               row[0] for row in database.execute("""
-                  SELECT schema_name
-                  FROM information_schema.schemata
+                  SELECT schema_name FROM information_schema.schemata
                   WHERE schema_name IN ('bronze', 'silver', 'gold')
               """).fetchall()
           }
           assert schemas == {"bronze", "silver", "gold"}, schemas
-
           view_definitions = database.execute("""
-              SELECT view_definition
-              FROM information_schema.views
+              SELECT view_definition FROM information_schema.views
               WHERE table_schema IN ('bronze', 'silver')
           """).fetchall()
           assert len(view_definitions) == 9
           assert all("/home/runner/" not in row[0] for row in view_definitions)
-
           gold_tables = [row[0] for row in database.execute("""
-              SELECT table_name
-              FROM information_schema.tables
+              SELECT table_name FROM information_schema.tables
               WHERE table_schema = 'gold' AND table_type = 'BASE TABLE'
               ORDER BY table_name
           """).fetchall()]
-          expected_gold_tables = [
+          assert gold_tables == [
               "dim_date", "dim_deal", "dim_owner", "dim_quarter",
               "fact_deals", "fact_pipeline_snapshot", "fact_targets",
-          ]
-          assert gold_tables == expected_gold_tables, gold_tables
-
-          expected_gold_rows = {
-              "fact_deals": 700,
-              "fact_pipeline_snapshot": 8321,
-              "fact_targets": 104,
-          }
-          for table_name, expected_rows in expected_gold_rows.items():
-              observed_rows = database.execute(
-                  f"SELECT COUNT(*) FROM gold.{table_name}"
-              ).fetchone()[0]
-              assert observed_rows == expected_rows, (table_name, observed_rows, expected_rows)
-
-          eligible_targets = database.execute("""
+          ], gold_tables
+          expected_rows = {"fact_deals": 700, "fact_pipeline_snapshot": 8321, "fact_targets": 104}
+          for table_name, expected in expected_rows.items():
+              observed = database.execute(f"SELECT COUNT(*) FROM gold.{table_name}").fetchone()[0]
+              assert observed == expected, (table_name, observed, expected)
+          eligible = database.execute("""
               SELECT COUNT(*) FROM gold.fact_targets WHERE eligible_official_target
           """).fetchone()[0]
-          assert eligible_targets == 0, eligible_targets
+          assert eligible == 0, eligible
           database.close()
-
-          print("DuckDB reopened; Bronze/Silver views and all seven Gold tables are valid.")
           PY
           git diff --exit-code -- data/bronze data/silver
-
       - name: Save executed notebook outputs to the pushed branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add notebooks/01_data_profiling_quality.ipynb notebooks/02_duckdb_modeling.ipynb notebooks/03_gold_modeling.ipynb notebooks/04_business_analysis.ipynb
+          git add notebooks/01_data_profiling_quality.ipynb notebooks/02_duckdb_modeling.ipynb notebooks/03_gold_modeling.ipynb notebooks/04_business_analysis.ipynb notebooks/05_funnel_conversion_stage_aging.ipynb
           if git diff --cached --quiet; then
             echo "No notebook output changes to commit."
           else
             git commit -m "Save executed project notebooks"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
-
       - name: Upload DuckDB database artifact
         uses: actions/upload-artifact@v4
         with:

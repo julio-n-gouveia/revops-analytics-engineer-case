@@ -3,115 +3,64 @@
 Projeto de Analytics Engineering e Business Analytics aplicado ao pipeline comercial da Innovatech.
 
 ## Objetivo
-
-Investigar por que o forecast de bookings de Q1 ficou 18% abaixo do esperado, construir uma base analítica rastreável e transformar as evidências em uma narrativa executiva que possa ser apresentada em um dashboard.
-
-O projeto separa duas perguntas:
-
-1. **Data Engineering:** os dados estão preservados, preparados, relacionados e disponíveis em um modelo analítico confiável?
-2. **Business Analytics:** o que aconteceu no pipeline, quais sinais explicam o forecast e onde a operação pode melhorar?
+Investigar por que o forecast de bookings de Q1 ficou 18% abaixo do esperado, construir uma base analítica rastreável e transformar as evidências em uma narrativa executiva e dashboard.
 
 ## Estado atual
 
 ### Data Engineering
-
-- Bronze: extração preservada das quatro abas da fonte.
+- Bronze: fontes preservadas.
 - Data Profiling e Data Quality: executados e documentados.
-- Silver: datas tratadas de forma rastreável e flags de qualidade em tabelas auxiliares.
-- DuckDB: views Bronze/Silver e warehouse local reproduzível.
-- Gold: dimensões e fatos implementados com contratos de granularidade e testes.
+- Silver: normalização rastreável e flags de qualidade.
+- DuckDB: views Bronze/Silver e warehouse reproduzível.
+- Gold: fatos e dimensões com granularidade documentada.
 
-A conclusão da etapa de Data Engineering é **aprovado com restrições para modelagem e uso analítico**. A estrutura técnica não certifica a semântica comercial de bookings, forecast, target ou moeda.
+Data Engineering está **aprovado com restrições para modelagem e uso analítico**. Isso não certifica a semântica comercial de bookings, forecast, target ou moeda.
 
 ### Business Analytics — Q1 2025
-
-A investigação foi reorganizada em torno da pergunta do CRO. A primeira análise é uma Forecast Bridge:
-
-- 22 bookings proxy em Q1 2025, totalizando 949.347.
+**BA 01 — Forecast Bridge**
+- 22 bookings proxy em Q1 2025: 949.347.
 - 85 oportunidades estavam previstas para fechar em Q1 na fotografia de 30/12/2024.
-- 66 das 85 (77,6%) estavam em Prospecting ou Qualification.
-- Apenas 8 dos 22 bookings realizados pertenciam à coorte inicial.
-- Os outros 14 bookings somaram 663.038 (69,8% do total).
-- Quatro oportunidades classificadas como Best Case e em Negotiation no corte inicial foram marcadas como Closed Lost, com 646.220 de valor inicial.
-- Sete oportunidades abertas tiveram a data prevista movida para depois do Q1.
-- A idade mediana da última observação da coorte no corte de Q1 foi 49 dias; apenas 10 de 85 oportunidades tinham snapshot em 31/03.
+- 66 (77,6%) estavam em Prospecting ou Qualification.
+- Apenas 8 dos 22 bookings vieram da coorte inicial.
+- 14 bookings (69,8%) vieram de fora da coorte inicial.
+- Quatro oportunidades Best Case em Negotiation foram marcadas como Closed Lost.
+- Sete oportunidades abertas tiveram close_date movida para depois de Q1.
 
-Esses achados indicam baixa calibração do forecast e baixa maturidade da coorte inicial. Ainda não provam a causa operacional. A próxima investigação é **Funnel Conversion + Stage Aging**.
+**BA 02 — Funnel Conversion & Stage Aging**
+- 650 oportunidades têm histórico, com 8.321 observações.
+- 100 das 104 perdas observadas ocorreram em Negotiation.
+- Entre 187 saídas observadas de Negotiation, 87 foram ganhos e 100 perdas: win rate de 46,5% entre resolvidas.
+- Prospecting tem a maior mediana estimada entre episódios concluídos: 21–34 dias.
+- 365 de 445 oportunidades cujo último estágio observado era aberto tinham snapshot com mais de 30 dias de defasagem.
+- A variação por segmento é descritiva e não prova causalidade.
 
-O miss oficial de 18% ainda não foi reconciliado. A tabela de targets apresenta uma anomalia de escala e não há uma regra aprovada de target/forecast no material disponível.
-
-## Arquitetura do projeto
-
-O projeto usa uma arquitetura em camadas, com separação de responsabilidades:
-
-- **Medallion:** Bronze → Silver → Gold.
-- **Código reutilizável:** funções Python em src/.
-- **Notebooks:** narrativa, execução, visualização e interpretação.
-- **Scripts:** transformações repetíveis.
-- **Tests:** contratos e reconciliações automatizadas.
-- **Docs:** decisões de arquitetura, definições e resultados para stakeholders.
-
-Detalhes: [docs/architecture.md](docs/architecture.md).
+A principal concentração de perdas está em Negotiation. Prospecting consome mais tempo entre episódios concluídos. A defasagem dos snapshots impede tratar a distribuição de oportunidades abertas como pipeline atual.
 
 ## Estrutura
-
-```text
-.
-├── data/
-│   ├── bronze/                 # Fontes preservadas
-│   ├── silver/                 # Dados tratados e flags
-│   └── warehouse/              # DuckDB local, não versionado
-├── docs/
-│   ├── architecture.md
-│   └── business-analysis/
-│       ├── q1-forecast-diagnostic.md
-│       └── dashboard-brief.md
-├── models/
-│   └── gold/                   # SQL e documentação do modelo dimensional
-├── notebooks/
-│   ├── 01_data_profiling_quality.ipynb
-│   ├── 02_duckdb_modeling.ipynb
-│   ├── 03_gold_modeling.ipynb
-│   └── 04_business_analysis.ipynb
-├── scripts/
-│   └── build_quality_flags.py
-├── src/
-│   └── revops_analytics/       # Lógica Python reutilizável
-└── tests/                      # Testes automatizados
-```
+\`\`\`text
+data/                 # Bronze, Silver e warehouse local
+docs/                 # Arquitetura e evidências de Business Analytics
+models/gold/          # SQL do modelo dimensional
+notebooks/            # 01 Profiling, 02 DuckDB, 03 Gold, 04 Forecast, 05 Funnel/Aging
+scripts/              # Transformações repetíveis
+src/revops_analytics/ # Lógica Python reutilizável
+tests/                # Contratos e reconciliações
+\`\`\`
 
 ## Como executar
-
-Requer Python 3.12 ou compatível com as dependências declaradas.
-
-```bash
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
+\`\`\`bash
 python -m pip install -r requirements.txt
 python -m pytest -q
-```
+\`\`\`
 
-Execute os notebooks na ordem:
-
-1. `notebooks/01_data_profiling_quality.ipynb`
-2. `notebooks/02_duckdb_modeling.ipynb`
-3. `notebooks/03_gold_modeling.ipynb`
-4. `notebooks/04_business_analysis.ipynb`
-
-O workflow do GitHub Actions executa os notebooks, valida os testes e salva os outputs nos arquivos versionados.
+Execute os notebooks na ordem 01 a 05. O GitHub Actions executa os notebooks, valida testes e salva outputs.
 
 ## Próxima etapa
+Investigar motivos de perda em Negotiation e validar dados operacionais de atividade, cadência e SLA. Depois, consolidar a narrativa executiva e construir o dashboard.
 
-Construir a análise de conversão entre etapas e tempo de permanência (Stage Aging). Só depois de validar esses resultados vamos consolidar a narrativa executiva e construir o dashboard para o cliente.
-
-## Definições e limitações
-
-- Os valores financeiros não possuem moeda documentada.
-- Bookings é tratado provisoriamente como Closed Won + close_date no período + deal_amount.
-- Snapshots são observações semanais, não eventos com timestamp exato.
-- O cenário alternativo de targets não é uma meta aprovada.
-- Nenhuma conclusão causal deve ser apresentada sem evidência operacional adicional.
+## Limitações
+- Valores sem moeda documentada.
+- Bookings é proxy: Closed Won + close_date no período + deal_amount.
+- Snapshots semanais, não timestamps de eventos.
+- Cenário alternativo de target não é meta aprovada.
+- Não afirmar causa raiz sem evidência operacional.
