@@ -1,0 +1,1209 @@
+{
+  "schema_version": 1,
+  "case": "Innovatech",
+  "as_of": "2025-03-31",
+  "trees": [
+    {
+      "id": "io-map",
+      "title": "01 · IO Map — estado desejado",
+      "caption": "Lógica de necessidade: para atingir o nó superior, os requisitos inferiores precisam estar satisfeitos. Escopo: aquisição até bookings, não lucro corporativo.",
+      "rows": [
+        [
+          {
+            "id": "G",
+            "label": "G01 | Bookings crescentes, previsíveis e sustentáveis",
+            "kind": "goal"
+          }
+        ],
+        [
+          {
+            "id": "F1",
+            "label": "FCS01 | Pipeline suficiente",
+            "kind": "condition"
+          },
+          {
+            "id": "F2",
+            "label": "FCS02 | Conversão eficiente",
+            "kind": "condition"
+          },
+          {
+            "id": "F3",
+            "label": "FCS03 | Forecast confiável",
+            "kind": "condition"
+          },
+          {
+            "id": "F4",
+            "label": "FCS04 | Controle operacional",
+            "kind": "condition"
+          }
+        ],
+        [
+          {
+            "id": "N1",
+            "label": "Volume, aderência, valor e maturidade compatíveis",
+            "kind": "condition"
+          },
+          {
+            "id": "N2",
+            "label": "Avanço no prazo, impedimentos tratados, fechamento viável",
+            "kind": "condition"
+          },
+          {
+            "id": "N3",
+            "label": "Metas validadas, datas realistas, probabilidades calibradas",
+            "kind": "condition"
+          },
+          {
+            "id": "N4",
+            "label": "Dados tempestivos, capacidade e decisão em tempo hábil",
+            "kind": "condition"
+          }
+        ]
+      ],
+      "edges": [
+        {
+          "from": "N1",
+          "to": "F1",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "N2",
+          "to": "F2",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "N3",
+          "to": "F3",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "N4",
+          "to": "F4",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "F1",
+          "to": "G",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "F2",
+          "to": "G",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "F3",
+          "to": "G",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "F4",
+          "to": "G",
+          "kind": "proposed",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "crt",
+      "title": "02 · CRT — realidade atual",
+      "caption": "Linhas tracejadas são hipóteses, não causalidade demonstrada. UDE05/06 são sinais relacionados, não causas de perdas comprovadas. O gap relatado depende da meta válida.",
+      "rows": [
+        [
+          {
+            "id": "U1",
+            "label": "UDE01 | Q1: −18% informado pelo CRO",
+            "kind": "reported"
+          },
+          {
+            "id": "Q2",
+            "label": "Risco projetado Q2: −15,6% no cenário",
+            "kind": "scenario"
+          }
+        ],
+        [
+          {
+            "id": "U2",
+            "label": "UDE02 | 66/85 early stage no início de Q1",
+            "kind": "fact"
+          },
+          {
+            "id": "U3",
+            "label": "UDE03 | Proposal: 1/10 vs 7/23 ganhos históricos",
+            "kind": "fact"
+          },
+          {
+            "id": "U4",
+            "label": "UDE04 | 4 perdas Best Case em Negotiation: 646.220 no corte",
+            "kind": "fact"
+          }
+        ],
+        [
+          {
+            "id": "H3",
+            "label": "H03 | Maturidade/prazo insuficientemente validados",
+            "kind": "hypothesis"
+          },
+          {
+            "id": "H4",
+            "label": "H04 | Impedimentos de compra não resolvidos a tempo",
+            "kind": "hypothesis"
+          },
+          {
+            "id": "H5",
+            "label": "H05 | Riscos identificados tardiamente",
+            "kind": "hypothesis"
+          }
+        ],
+        [
+          {
+            "id": "H2",
+            "label": "H02 | Sistema não assegura avanço com evidências de compra (causa crítica candidata)",
+            "kind": "hypothesis"
+          }
+        ],
+        [
+          {
+            "id": "U5",
+            "label": "UDE05 | 69,8% do valor de Q1 fora da coorte inicial",
+            "kind": "fact"
+          },
+          {
+            "id": "U6",
+            "label": "UDE06 | 365/445 últimos estados abertos >30 dias em 09/06",
+            "kind": "fact"
+          }
+        ]
+      ],
+      "edges": [
+        {
+          "from": "U2",
+          "to": "U1",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "U3",
+          "to": "U1",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "U4",
+          "to": "U1",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "H3",
+          "to": "U2",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "H4",
+          "to": "U3",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "H4",
+          "to": "U4",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "H5",
+          "to": "H4",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "H2",
+          "to": "H3",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "H2",
+          "to": "H4",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "H2",
+          "to": "H5",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "U5",
+          "to": "H2",
+          "kind": "evidence",
+          "label": "investigar"
+        },
+        {
+          "from": "U6",
+          "to": "H2",
+          "kind": "evidence",
+          "label": "investigar"
+        },
+        {
+          "from": "U2",
+          "to": "Q2",
+          "kind": "hypothesis",
+          "label": "risco recorrente"
+        }
+      ]
+    },
+    {
+      "id": "ec",
+      "title": "03 · EC — conflito candidato",
+      "caption": "Lógica de necessidade. D e D' só são incompatíveis se disputarem o mesmo recurso limitado. Não se comprovou essa política no cliente.",
+      "rows": [
+        [
+          {
+            "id": "A",
+            "label": "A | Atingir bookings de modo sustentável",
+            "kind": "goal"
+          }
+        ],
+        [
+          {
+            "id": "B",
+            "label": "B | Volume suficiente de oportunidades",
+            "kind": "condition"
+          },
+          {
+            "id": "C",
+            "label": "C | Aproveitar capacidade e recursos existentes",
+            "kind": "condition"
+          }
+        ],
+        [
+          {
+            "id": "D",
+            "label": "D | Recursos incrementais para aquisição",
+            "kind": "hypothesis"
+          },
+          {
+            "id": "DP",
+            "label": "D' | Recursos incrementais para conversão",
+            "kind": "hypothesis"
+          }
+        ],
+        [
+          {
+            "id": "I",
+            "label": "INJ01 | Manter aquisição habitual; priorizar recuperação e decidir expansão pelo gap residual",
+            "kind": "injection"
+          }
+        ]
+      ],
+      "edges": [
+        {
+          "from": "B",
+          "to": "A",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "C",
+          "to": "A",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "D",
+          "to": "B",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "DP",
+          "to": "C",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "D",
+          "to": "DP",
+          "kind": "conflict",
+          "label": "conflito a validar"
+        },
+        {
+          "from": "I",
+          "to": "D",
+          "kind": "proposed",
+          "label": "questiona premissa"
+        },
+        {
+          "from": "I",
+          "to": "DP",
+          "kind": "proposed",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "frt",
+      "title": "04 · FRT — realidade futura",
+      "caption": "As conexões são prospectivas e condicionadas. Previsão mais confiável apoia decisões, não produz bookings diretamente. E significa condições conjuntas; não garantia.",
+      "rows": [
+        [
+          {
+            "id": "DE1",
+            "label": "DE01 | Bookings atingem meta validada",
+            "kind": "goal"
+          },
+          {
+            "id": "DE5",
+            "label": "DE05/06 | Forecast e estado comercial mais confiáveis",
+            "kind": "goal"
+          }
+        ],
+        [
+          {
+            "id": "V",
+            "label": "Valor incremental suficiente, sem sacrificar margem",
+            "kind": "condition"
+          },
+          {
+            "id": "F",
+            "label": "Risco e gap detectados em tempo hábil",
+            "kind": "condition"
+          }
+        ],
+        [
+          {
+            "id": "DE2",
+            "label": "DE02/03 | Maturidade verificável e avanço eficiente",
+            "kind": "desired"
+          },
+          {
+            "id": "DE4",
+            "label": "DE04 | Menos perdas evitáveis",
+            "kind": "desired"
+          },
+          {
+            "id": "OBS",
+            "label": "Estado do comprador e oportunidades observável",
+            "kind": "desired"
+          }
+        ],
+        [
+          {
+            "id": "I1",
+            "label": "INJ01 | Prioridade por potencial de fechamento",
+            "kind": "injection"
+          },
+          {
+            "id": "I2",
+            "label": "INJ02 | Avanço por evidência de compra",
+            "kind": "injection"
+          },
+          {
+            "id": "I3",
+            "label": "INJ03 | Impedimentos conhecidos e tratados",
+            "kind": "injection"
+          },
+          {
+            "id": "I4",
+            "label": "INJ04 | Forecast calibrado e monitorado",
+            "kind": "injection"
+          }
+        ],
+        [
+          {
+            "id": "C",
+            "label": "Condições conjuntas: demanda, oferta, capacidade, adesão, prazo viável; aquisição e margem preservadas",
+            "kind": "condition"
+          }
+        ]
+      ],
+      "edges": [
+        {
+          "from": "V",
+          "to": "DE1",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "F",
+          "to": "DE5",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "DE2",
+          "to": "V",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "DE4",
+          "to": "V",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "OBS",
+          "to": "F",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "I1",
+          "to": "DE4",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "I2",
+          "to": "DE2",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "I3",
+          "to": "DE4",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "I3",
+          "to": "OBS",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "I4",
+          "to": "F",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "C",
+          "to": "I1",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "C",
+          "to": "I2",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "C",
+          "to": "I3",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "C",
+          "to": "I4",
+          "kind": "proposed",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "nbr",
+      "title": "05 · NBR — ramos negativos e prevenção",
+      "caption": "Riscos prospectivos; as injeções preventivas integram a solução, não são opcionais.",
+      "rows": [
+        [
+          {
+            "id": "R1",
+            "label": "NBR01 | Pipeline futuro enfraquece",
+            "kind": "risk"
+          },
+          {
+            "id": "R2",
+            "label": "NBR02 | Margem se deteriora",
+            "kind": "risk"
+          },
+          {
+            "id": "R3",
+            "label": "NBR03 | Capacidade comercial se reduz",
+            "kind": "risk"
+          }
+        ],
+        [
+          {
+            "id": "M1",
+            "label": "Early stage perde atenção",
+            "kind": "hypothesis"
+          },
+          {
+            "id": "M2",
+            "label": "Descontos excessivos",
+            "kind": "hypothesis"
+          },
+          {
+            "id": "M3",
+            "label": "Burocracia de registro",
+            "kind": "hypothesis"
+          }
+        ],
+        [
+          {
+            "id": "S1",
+            "label": "Prioridade ao fechamento",
+            "kind": "injection"
+          },
+          {
+            "id": "S2",
+            "label": "Pressão pelo gap",
+            "kind": "injection"
+          },
+          {
+            "id": "S3",
+            "label": "Regras mais rigorosas",
+            "kind": "injection"
+          }
+        ],
+        [
+          {
+            "id": "P1",
+            "label": "Preservar aquisição, qualificação e nutrição",
+            "kind": "guardrail"
+          },
+          {
+            "id": "P2",
+            "label": "Limites de margem e aprovação Finance",
+            "kind": "guardrail"
+          },
+          {
+            "id": "P3",
+            "label": "Evidência mínima, automação e capacidade monitorada",
+            "kind": "guardrail"
+          }
+        ]
+      ],
+      "edges": [
+        {
+          "from": "S1",
+          "to": "M1",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "M1",
+          "to": "R1",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "S2",
+          "to": "M2",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "M2",
+          "to": "R2",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "S3",
+          "to": "M3",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "M3",
+          "to": "R3",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "P1",
+          "to": "M1",
+          "kind": "trim",
+          "label": "previne"
+        },
+        {
+          "from": "P2",
+          "to": "M2",
+          "kind": "trim",
+          "label": "previne"
+        },
+        {
+          "from": "P3",
+          "to": "M3",
+          "kind": "trim",
+          "label": "previne"
+        }
+      ]
+    },
+    {
+      "id": "prt",
+      "title": "06 · PRT — implantação estratégica",
+      "caption": "Dependências propostas de necessidade/precedência. Validação de metas, auditoria e recuperação podem começar em paralelo.",
+      "rows": [
+        [
+          {
+            "id": "O",
+            "label": "OBJ01 | Governança comercial em operação e recuperação iniciada",
+            "kind": "goal"
+          }
+        ],
+        [
+          {
+            "id": "IO6",
+            "label": "IO06 | Planos de fechamento elegíveis em execução",
+            "kind": "condition"
+          },
+          {
+            "id": "IO7",
+            "label": "IO07 | Processo homologado em piloto",
+            "kind": "condition"
+          },
+          {
+            "id": "IO8",
+            "label": "IO08 | Forecast homologado e rotina semanal",
+            "kind": "condition"
+          }
+        ],
+        [
+          {
+            "id": "IO5",
+            "label": "IO05 | Capacidade e donos alinhados",
+            "kind": "condition"
+          },
+          {
+            "id": "IO4",
+            "label": "IO04 | Critérios de avanço aprovados",
+            "kind": "condition"
+          },
+          {
+            "id": "IO1",
+            "label": "IO01 | Metas validadas",
+            "kind": "condition"
+          }
+        ],
+        [
+          {
+            "id": "IO2",
+            "label": "IO02 | Pipeline reconciliado",
+            "kind": "condition"
+          },
+          {
+            "id": "IO3",
+            "label": "IO03 | Motivos de perda e impedimentos investigados",
+            "kind": "condition"
+          }
+        ]
+      ],
+      "edges": [
+        {
+          "from": "IO6",
+          "to": "O",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "IO7",
+          "to": "O",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "IO8",
+          "to": "O",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "IO5",
+          "to": "IO6",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "IO5",
+          "to": "IO7",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "IO4",
+          "to": "IO7",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "IO1",
+          "to": "IO8",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "IO2",
+          "to": "IO6",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "IO2",
+          "to": "IO8",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "IO3",
+          "to": "IO4",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "IO2",
+          "to": "IO4",
+          "kind": "proposed",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "prt-hubspot",
+      "title": "07 · PRT técnica — HubSpot",
+      "caption": "Blueprint candidato. Licença e instância real não verificadas; critérios e controles dependem de homologação.",
+      "rows": [
+        [
+          {
+            "id": "O",
+            "label": "HubSpot operacional integrado à camada analítica",
+            "kind": "goal"
+          }
+        ],
+        [
+          {
+            "id": "T8",
+            "label": "IO-T08 | Piloto aprovado, rollback e guardrails",
+            "kind": "condition"
+          }
+        ],
+        [
+          {
+            "id": "T5",
+            "label": "IO-T05 | Workflows preventivos",
+            "kind": "condition"
+          },
+          {
+            "id": "T7",
+            "label": "IO-T07 | Playbooks e adoção",
+            "kind": "condition"
+          },
+          {
+            "id": "T6",
+            "label": "IO-T06 | Forecast e metas reconciliados",
+            "kind": "condition"
+          }
+        ],
+        [
+          {
+            "id": "T4",
+            "label": "IO-T04 | Deal Health instrumentado",
+            "kind": "condition"
+          },
+          {
+            "id": "T3",
+            "label": "IO-T03 | Pipeline governado por evidências",
+            "kind": "condition"
+          }
+        ],
+        [
+          {
+            "id": "T2",
+            "label": "IO-T02 | Propriedades e semântica aprovadas",
+            "kind": "condition"
+          },
+          {
+            "id": "T1",
+            "label": "IO-T01 | Identidades e fontes reconciliadas",
+            "kind": "condition"
+          }
+        ],
+        [
+          {
+            "id": "P",
+            "label": "Acesso, licença, sponsor, permissões e segurança",
+            "kind": "condition"
+          }
+        ]
+      ],
+      "edges": [
+        {
+          "from": "T8",
+          "to": "O",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "T5",
+          "to": "T8",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "T7",
+          "to": "T8",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "T6",
+          "to": "T8",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "T4",
+          "to": "T5",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "T3",
+          "to": "T5",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "T3",
+          "to": "T7",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "T3",
+          "to": "T6",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "T2",
+          "to": "T4",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "T2",
+          "to": "T3",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "T1",
+          "to": "T2",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "T1",
+          "to": "T6",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "P",
+          "to": "T1",
+          "kind": "proposed",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "08 · Arquitetura de operação e dados",
+      "caption": "Fluxo de dados proposto, não dependência causal. Setas representam o sentido de integração. O warehouse do case não é arquitetura de produção homologada.",
+      "rows": [
+        [
+          {
+            "id": "CRM",
+            "label": "HubSpot | Deals, owners, atividades, evidências",
+            "kind": "injection"
+          }
+        ],
+        [
+          {
+            "id": "ETL",
+            "label": "API + n8n/Python | extração incremental, eventos, reconciliação",
+            "kind": "condition"
+          },
+          {
+            "id": "SYNC",
+            "label": "Write-back idempotente | propriedades analíticas versionadas",
+            "kind": "condition"
+          }
+        ],
+        [
+          {
+            "id": "DATA",
+            "label": "Bronze → Silver → Gold | DuckDB, SQL, histórico",
+            "kind": "condition"
+          },
+          {
+            "id": "MODEL",
+            "label": "Python | risco, probabilidade no horizonte, expected bookings",
+            "kind": "condition"
+          }
+        ],
+        [
+          {
+            "id": "BI",
+            "label": "BI analítico | geração futura, cenários e backtest",
+            "kind": "desired"
+          },
+          {
+            "id": "OPS",
+            "label": "Dashboards CRM, tarefas, playbooks e forecast nativo",
+            "kind": "desired"
+          }
+        ]
+      ],
+      "edges": [
+        {
+          "from": "CRM",
+          "to": "ETL",
+          "kind": "data",
+          "label": ""
+        },
+        {
+          "from": "ETL",
+          "to": "DATA",
+          "kind": "data",
+          "label": ""
+        },
+        {
+          "from": "DATA",
+          "to": "MODEL",
+          "kind": "data",
+          "label": ""
+        },
+        {
+          "from": "MODEL",
+          "to": "SYNC",
+          "kind": "data",
+          "label": ""
+        },
+        {
+          "from": "SYNC",
+          "to": "CRM",
+          "kind": "data",
+          "label": ""
+        },
+        {
+          "from": "MODEL",
+          "to": "BI",
+          "kind": "data",
+          "label": ""
+        },
+        {
+          "from": "CRM",
+          "to": "OPS",
+          "kind": "data",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "est-diagnostic",
+      "title": "09 · EST — diagnóstico executivo",
+      "caption": "Condensação da CRT. 69,8% é sinal de composição e previsibilidade, não perda adicional. Q2 é cenário prospectivo separado.",
+      "rows": [
+        [
+          {
+            "id": "U",
+            "label": "Q1: −18% relatado pelo CRO",
+            "kind": "reported"
+          },
+          {
+            "id": "F",
+            "label": "Q2: risco de 15,6% abaixo da meta hipotética",
+            "kind": "scenario"
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "label": "77,6% early stage no corte de Q1",
+            "kind": "fact"
+          },
+          {
+            "id": "B",
+            "label": "4 negociações perdidas: 646 mil no corte",
+            "kind": "fact"
+          },
+          {
+            "id": "C",
+            "label": "69,8% bookings fora da coorte inicial",
+            "kind": "fact"
+          }
+        ],
+        [
+          {
+            "id": "H",
+            "label": "Governança de maturidade e riscos possivelmente insuficiente (H2)",
+            "kind": "hypothesis"
+          }
+        ]
+      ],
+      "edges": [
+        {
+          "from": "A",
+          "to": "U",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "B",
+          "to": "U",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "H",
+          "to": "A",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "H",
+          "to": "B",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "H",
+          "to": "C",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "A",
+          "to": "F",
+          "kind": "hypothesis",
+          "label": ""
+        }
+      ]
+    },
+    {
+      "id": "est-solution",
+      "title": "10 · EST — decisão executiva",
+      "caption": "Condensação da FRT. Recuperação do gap é cenário, não promessa; o forecast apoia a ação. Guardrails preservam desempenho sistêmico.",
+      "rows": [
+        [
+          {
+            "id": "D1",
+            "label": "Objetivo: recuperar gap de 208 mil (cenário Q2)",
+            "kind": "goal"
+          },
+          {
+            "id": "D2",
+            "label": "Gestão comercial mais previsível",
+            "kind": "goal"
+          }
+        ],
+        [
+          {
+            "id": "A",
+            "label": "Maior conversão no prazo, se intervenções eficazes",
+            "kind": "desired"
+          },
+          {
+            "id": "B",
+            "label": "Melhor visibilidade de maturidade e riscos",
+            "kind": "desired"
+          }
+        ],
+        [
+          {
+            "id": "I1",
+            "label": "Priorizar deals maduros e tratar impedimentos",
+            "kind": "injection"
+          },
+          {
+            "id": "I2",
+            "label": "Avanço por evidências + forecast calibrado",
+            "kind": "injection"
+          }
+        ],
+        [
+          {
+            "id": "T",
+            "label": "HubSpot + dados: critérios, score, workflows, playbooks, monitoramento",
+            "kind": "condition"
+          }
+        ],
+        [
+          {
+            "id": "G",
+            "label": "Manter aquisição habitual, proteger margem e capacidade; testar em piloto",
+            "kind": "guardrail"
+          }
+        ]
+      ],
+      "edges": [
+        {
+          "from": "A",
+          "to": "D1",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "B",
+          "to": "D2",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "I1",
+          "to": "A",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "I2",
+          "to": "B",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "I2",
+          "to": "A",
+          "kind": "hypothesis",
+          "label": ""
+        },
+        {
+          "from": "T",
+          "to": "I1",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "T",
+          "to": "I2",
+          "kind": "proposed",
+          "label": ""
+        },
+        {
+          "from": "G",
+          "to": "T",
+          "kind": "proposed",
+          "label": ""
+        }
+      ]
+    }
+  ]
+}
