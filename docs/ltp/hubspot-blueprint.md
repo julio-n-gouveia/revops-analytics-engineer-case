@@ -1,98 +1,94 @@
-# Blueprint técnico — Revenue Intelligence & Execution no HubSpot
+# Technical blueprint: Revenue Intelligence & Execution in HubSpot
 
-**Proposta, não implantação.** Referência de arquitetura: Sales Hub Professional, com recursos/limites por edição, permissões, sandbox e integrações a verificar no portal. Não presumir licença nem que HubSpot seja o CRM efetivo da Innovatech. Escopo = aquisição até Closed Won. IDs e campos abaixo são candidatos; preservar propriedades e automações existentes após auditoria. Nenhum token, credencial ou dado pessoal deve ser publicado.
+**Proposal, not implementation.** Reference architecture: Sales Hub Professional; verify edition limits, permissions, sandbox and integrations. Neither HubSpot use by Innovatech nor its license is confirmed. Scope acquisition to Closed Won. IDs and fields are candidates; preserve existing properties and automations after audit. Publish no credentials or personal data.
 
-## 1. PRT técnica: contratos, dependências e aceite
+## 1. Technical PRT: contracts, dependencies and acceptance
 
-| IO | Obstáculo a superar | Estado verificável / aceite | Dono proposto | Pré-requisito |
+| IO | Obstacle | Verifiable acceptance | Proposed owner | Prerequisite |
 |---|---|---|---|---|
-| IO-T01 | Histórico separado e IDs divergentes | Chave externa única, mapeamento de pipeline/owner, contagens/valores reconciliados, ingestão incremental e teste de reexecução | Data/RevOps | Acesso, sponsor, licença, segurança |
-| IO-T02 | Evidências de compra e riscos sem contrato | Dicionário e autoridade de escrita aprovados; tipos, nulos, timestamps, valores e permissões testados | RevOps/Sales | T01 |
-| IO-T03 | Critérios de avanço não verificados | Regras RFI aprovadas por rota; UI, API, importação e workflows testados; exceções auditadas | Sales manager/RevOps | T02 |
-| IO-T04 | Risco pouco observável | Indicadores de aging, slippage, evidência ausente e freshness testados; score versionado, desconhecidos separados | Data/RevOps | T02 |
-| IO-T05 | Intervenção tardia | Tarefas únicas por evento, reavaliação/cancelamento, alertas e logs; nenhum negócio encerrado recebe tarefa ativa indevida | RevOps | T03/T04 |
-| IO-T06 | Metas e previsão sem homologação | Finance aprova target/bookings; forecast nativo e analítico comparáveis com mesma janela, moeda e coorte; erro e viés monitorados | CRO/Finance/Data | T01/T03 |
-| IO-T07 | Adoção e capacidade incertas | Playbooks e papéis aprovados, treinamento e amostra de uso; capacidade não degradada | Sales Enablement | T03 |
-| IO-T08 | Risco de efeitos colaterais | Piloto aceito, monitoramento e rollback testados; aquisição, margem e capacidade preservadas | Sponsor/RevOps | T05/T06/T07 |
+| IO-T01 | Separate history and divergent IDs | Unique external key, stage/owner mapping, counts/values reconciled, incremental ingestion and rerun tested | Data/RevOps | Access, sponsor, license, security |
+| IO-T02 | No buying evidence/risk contract | Dictionary and write authority approved; types, nulls, timestamps, values and permissions tested | RevOps/Sales | T01 |
+| IO-T03 | Stage criteria unverified | RFI by route approved; UI, API, imports and workflows tested; exceptions audited | Sales manager/RevOps | T02 |
+| IO-T04 | Risk not observable | Aging, slippage, missing evidence and freshness indicators tested; versioned score; unknowns separate | Data/RevOps | T02 |
+| IO-T05 | Late intervention | Unique tasks per event, reevaluation/cancellation, alerts and logs; no inappropriate active tasks on closed deals | RevOps | T03/T04 |
+| IO-T06 | Unapproved targets and forecast | Finance approves booking/target; native and analytical forecasts aligned by window, currency, cohort; error/bias monitored | CRO/Finance/Data | T01/T03 |
+| IO-T07 | Uncertain adoption and capacity | Playbooks and roles approved, training and usage sampled, capacity protected | Enablement | T03 |
+| IO-T08 | Side effects | Pilot accepted, monitoring and rollback tested, acquisition/margin/capacity protected | Sponsor/RevOps | T05/T06/T07 |
 
-Recuperação imediata: revisar os 27 negócios finais após reconciliação de estado e acesso. Não aguardar implantação completa. A PRT técnica não substitui a validação causal de H2.
+Review 27 late-stage deals immediately after reconciling status and access. Do not wait for full deployment. Technical PRT does not replace causal validation of H2.
 
-## 2. Modelo de integração e propriedade dos dados
+## 2. Integration and data ownership
 
-- HubSpot Deals → Gold fact_deals, snapshots e eventos de alteração → fact_pipeline_snapshot, owners → dim_owner, metas aprovadas → fact_targets. Os objetos do CRM possuem grão diferente dos fatos temporais.
-- Mapeamento de IDs com tabela de correspondência; não presumir que deal_id sintético é ID nativo. Usar IDs estáveis de pipeline/stage (labels podem mudar). Mapear associações e proprietários, preservar rotas de venda. Não importar dados históricos do case como deals ativos.
-- Ler APIs de CRM com escopos mínimos; paginar, capturar updated_at e histórico de propriedades quando disponível; extrair incrementalmente com janela de sobreposição e checkpoint. Webhooks onde disponíveis + snapshots/reconciliação periódica para cobrir atrasos e falhas. Preservar timestamp de observação, evento e ingestão separados. Backfill com validação, não inventar datas históricas.
-- Bronze imutável (raw/payload e metadados), Silver normalizada (tipos, IDs, flags, timezone e qualidade), Gold dimensional (contratos e agregações). DuckDB/SQL/Python = stack do case; produção pode exigir storage/warehouse compartilhado e orquestração confiável. n8n proposto para orquestrar, não obrigatório.
-- Write-back idempotente apenas nas propriedades analíticas autorizadas, chave por deal/versão/período/as_of. Validar freshness, comparar valores antes de escrever, readback e log. Não sobrescrever amount, close date, etapa, probabilidade nativa ou notas do vendedor automaticamente. Retries limitados, backoff para rate limits, fila de erro, alertas e rollback. Segredos em cofre, controle de acesso e retenção conforme política.
+- HubSpot Deals → Gold fact_deals; snapshots and change events → fact_pipeline_snapshot; owners → dim_owner; approved targets → fact_targets. CRM objects and temporal facts differ in grain.
+- Map external IDs, never assume synthetic deal_id is native. Use stable pipeline/stage IDs, map associations and owners, preserve sales routes. Do not import historical case records as live deals.
+- Read APIs with least privilege; paginate, capture updated_at/property history if available; incremental extraction with overlapping windows and checkpoints. Webhooks when supported plus periodic snapshots/reconciliation for delays and failures. Separate observed, event and ingestion timestamps. Validate backfill; no invented historical dates.
+- Immutable Bronze payload/metadata; normalized Silver types, IDs, flags, timezone and quality; dimensional Gold contracts and aggregates. DuckDB/SQL/Python are the case stack; production may need shared storage/warehouse and reliable orchestration. n8n is a candidate, not mandatory.
+- Idempotent write-back only to authorized analytical properties, keyed by deal/version/period/as_of. Check freshness and differences before write; readback and logs. Never automatically overwrite amount, close date, stage, native probability or seller notes. Bounded retries, rate-limit backoff, error queue, alerts and rollback. Secret vault, access and retention policy.
 
-## 3. Data contract proposto
+## 3. Proposed data contract
 
-| Campo | Tipo / unidade | Autoridade | Semântica |
+| Field | Type/unit | Authority | Meaning |
 |---|---|---|---|
-| revops_deal_id | texto único (quando suportado) | integração | chave externa, não substitui ID nativo |
-| revops_health_score | número 0–100 | modelo de regras | risco maior = pontuação maior; não é probabilidade |
-| revops_win_probability | decimal 0–1 | modelo analítico | P(ganho observado dentro do horizonte), registrar formato de exibição |
-| revops_expected_bookings | número | modelo | amount no corte × probabilidade; moeda aprovada |
-| revops_forecast_period | texto YYYY-Qn | modelo | período alvo |
-| revops_risk_reason | enum múltiplo | regras | causas sinalizadas, não causas comprovadas |
-| revops_slippage_count | inteiro | histórico | extensão de close date entre observações abertas consecutivas |
-| revops_model_version | texto | modelo | versão de regras/calibração |
-| revops_last_evaluation | datetime UTC | modelo | as_of do cálculo, não data de atualização do deal |
-| revops_data_status | enum | integração | atual / defasado / incompleto / não avaliado |
-| situação, dor, impacto, evento crítico, decisor, critério e processo de decisão | texto/enum/data/associação | vendedor | SPICED; campos mínimos aprovados por etapa |
-| próximo passo, data, evidência, impedimento, motivo da perda | nativo quando existente; complementar se necessário | vendedor/gestor | evidência de compra e plano de ação; desconhecido explícito |
+| revops_deal_id | unique text if supported | integration | external key, not replacement for native ID |
+| revops_health_score | 0–100 | rules | higher = higher risk; not probability |
+| revops_win_probability | decimal 0–1 | analytical model | P(observed gain within horizon); document display format |
+| revops_expected_bookings | numeric | model | cutoff amount × probability; approved currency |
+| revops_forecast_period | YYYY-Qn text | model | target period |
+| revops_risk_reason | multi-enum | rules | flagged risks, not proven causes |
+| revops_slippage_count | integer | history | close date extension across consecutive open observations |
+| revops_model_version | text | model | rules/calibration version |
+| revops_last_evaluation | UTC datetime | model | calculation as_of, not deal update date |
+| revops_data_status | enum | integration | current / stale / incomplete / unevaluated |
+| situation, pain, impact, critical event, decision maker, criteria/process | text/enum/date/association | seller | SPICED, approved stage minima |
+| next step/date/evidence/barrier/loss reason | native where available, supplemental otherwise | seller/manager | buying evidence and action plan; explicit unknown |
 
-Reutilizar propriedades nativas (ID, stage, owner, amount, close date, atividades, tempo de etapa) quando disponíveis. Campos adicionais somente se lacuna real. Tipos internos de API e IDs de propriedades verificados no portal. Snapshot/versionamento no warehouse: o último valor no CRM não substitui série histórica.
+Reuse native ID, stage, owner, amount, date, activities and stage time where possible. Add fields only for real gaps. Verify API types and property IDs in portal. Warehouse snapshots/versioning remain necessary.
 
-## 4. Pipeline Governance (RFI)
+## 4. Pipeline governance (RFI)
 
-Manter nomes observados no case até validar com Sales. Ação do vendedor não equivale a avanço do comprador. R = requerido na rota, F = fato observável, I = auditável; candidatos ainda não aprovados.
+Keep case stage names pending Sales validation. Seller actions are not buyer progress. R = required on route, F = factual, I = inspectable; candidates not approved.
 
-| Etapa atual | Ação | Evidência proposta de saída | Registro |
+| Stage | Action | Proposed exit evidence | Record |
 |---|---|---|---|
-| Prospecting | Investigar aderência e contato | Comprador aceita explorar necessidade | resposta/atividade associada |
-| Qualification | Diagnosticar contexto e impacto | Comprador confirma problema e intenção de avaliar solução | SPICED + confirmação |
-| Proposal | Apresentar solução e validar impacto | Comprador confirma avaliação, critérios e próximos passos | proposta + aceite/reunião |
-| Negotiation | Resolver impedimentos | compromisso formal de compra | documento/aceite conforme contrato de bookings |
-| Closed Won | Registrar venda | evento de booking aprovado | ID do contrato/pedido ou prova aceita |
-| Closed Lost | Encerrar quando aplicável | motivo e contexto de perda documentados | motivo nativo + evidência; desconhecido explícito |
+| Prospecting | Investigate fit/contact | Buyer agrees to explore need | associated response/activity |
+| Qualification | Diagnose situation/impact | Buyer confirms problem and evaluation intent | SPICED + confirmation |
+| Proposal | Present solution and impact | Buyer confirms evaluation, criteria and next steps | proposal + acknowledgement/meeting |
+| Negotiation | Resolve barriers | Formal buying commitment | document/acceptance per booking contract |
+| Closed Won | Record sale | Approved booking event | contract/order ID or accepted proof |
+| Closed Lost | Close when applicable | Reason and context documented | native reason + evidence, unknown explicit |
 
-Regras de entrada/saída, saltos, retrocessos, reaberturas, exceções e rotas (new, upsell, cross-sell) dependem da operação real. Testar propriedades condicionais e regras de pipeline nos diferentes canais de escrita; se não houver enforcement universal, auditoria/alerta de inconformidade. Evitar movimentação automática de etapa com base apenas em e-mail enviado, score ou tarefa concluída.
+Validate entry/exit, skips, regressions, reopenings, exceptions and new/upsell/cross-sell routes. Test conditional properties and pipeline rules across write channels; if universal enforcement unavailable, audit/alert. Do not auto-progress solely from email, score or completed task.
 
-## 5. Deal Health e forecast
+## 5. Deal Health and forecasting
 
-MVP de risco: aging elevado (25), slippage repetido (25), próximo passo ausente (20), decisor não identificado (15), objeção crítica em aberto (15). Pesos 0–100 ilustrativos, não calibrados. Limiares candidatos: <30, 30–69, >=70. Não confundir ausência de informação com ausência de risco; separar status incompleto, defasado e não avaliado. Aging: medir tempo observado no episódio e calibrar por stage/segmento usando histórico e capacidade; não transformar percentil em SLA aprovado. Revisar false positives, alert fatigue e efeito incremental. Prioridade por potencial de ganho no prazo, valor, viabilidade e ação disponível, não só score.
+Risk MVP: high aging 25; repeated slippage 25; missing next step 20; unidentified decision maker 15; open critical objection 15. Illustrative uncalibrated weights. Candidate thresholds <30, 30–69, >=70. Missing information is not low risk; distinguish incomplete, stale and unevaluated. Calibrate observed episode duration by stage/segment and capacity; percentile is not approved SLA. Review false positives, alert fatigue and incremental impact. Prioritize feasible within-horizon win potential, value and action, not score alone.
 
-Forecast nativo = perspectiva do vendedor/gestor, categorias e pipeline; modelo analítico = probabilidade dentro de horizonte, não probabilidade eventual. Preservar campos nativos de categoria/probabilidade. Calibração histórica por due/other e estágio, backtesting expanding-window, versão e janela. Projeção de oportunidades futuras permanece fora dos deals; comparar total esperado de pipeline existente + projeção de geração futura, sem duplicidade. O case não tem moeda/target oficial: homologar antes da produção. Ver notebook 06; não copiar probabilidades de Q2 2025 para CRM de produção sem recalibração.
+Native forecast = seller/manager categories and pipeline; analytical model = horizon-specific probability, not eventual win probability. Preserve native fields. Historical calibration by stage and due/other; expanding-window backtest; version and window. Future-deal contribution stays outside real deal records, with no double counting. Approve currency/target before production. Recalibrate case probabilities before live use.
 
-## 6. Workflows (nativo quando viável, externo quando necessário)
+## 6. Preventive workflows
 
-| ID | Gatilho | Intervenção | Saída/controle |
+| ID | Trigger | Intervention | Exit/control |
 |---|---|---|---|
-| WF01 Stage Aging | aberto e aging acima de limite calibrado | tarefa de revisão ao responsável | sair/encerrar alerta ao mudar etapa, resolver risco ou fechar |
-| WF02 Slippage | close date estendida | registrar evento, pedir justificativa, revisar previsão | revalidar data e contexto; deduplicar por evento; histórico externo se necessário |
-| WF03 Negotiation Recovery | prioridade alta e impedimento acionável | revisão conjunta com gestor e plano de fechamento | resolução, ganho, perda ou impossibilidade no prazo |
-| WF04 Next Step | aberto e próximo passo inválido/ausente | tarefa de definição de ação e prazo | próximo passo verificado ou negócio encerrado |
-| WF05 Lost Deal Intelligence | Closed Lost | coletar motivo e contexto | informação completa ou exceção registrada |
+| WF01 Stage Aging | Open and aging above calibrated limit | Review task to owner | Exit/cancel on progression, resolution or closure |
+| WF02 Slippage | Close date extended | Record event, request reason, review forecast | Revalidate date/context; deduplicate by event; external history if needed |
+| WF03 Negotiation Recovery | High priority, actionable barrier | Manager review and closing plan | Resolved, won, lost or not feasible in period |
+| WF04 Next Step | Open, invalid/missing next step | Define action and deadline | Verified next step or closed deal |
+| WF05 Lost Deal Intelligence | Closed Lost | Collect reason/context | Complete or documented exception |
 
-Reinscrição controlada, cooldown, deduplicação por deal/regra/evento, atualização/cancelamento de tarefas obsoletas quando viável, logs e tratamento de falhas. Sem contato automatizado ao comprador sem aprovação. Se ferramenta nativa não suportar requisito, usar integração com escopos mínimos e testes. Não criar alerta recorrente para negócio encerrado/defasado sem reconciliação.
+Control reenrollment, cooldown, deduplication by deal/rule/event, update/cancel obsolete tasks when possible; logs and failure handling. No automated buyer contact without approval. Use least-privilege external integration if native capability insufficient; no recurring alerts on unreconciled stale/closed deals.
 
-## 7. Enablement, operação e monitoramento
+## 7. Enablement and monitoring
 
-Playbooks propostos: Discovery (SPICED), Proposal Review (impacto e critérios), Negotiation (decisores, objeções, plano de compra), Win/Loss Review (causas e evidências). Gestor revisa negociações de maior valor e propostas com compra viável, não força data. Revisão semanal: pipeline, aging, slippage, previsão, gap, margem e capacidade. CRO/Finance aprovam limites e prioridade; não culpar vendedores por ranking bruto. PRT estratégica e técnica indicam quatro semanas como estimativa, não prazo contratado.
+Discovery SPICED; Proposal Review impact/criteria; Negotiation decision makers, objections and buying plan; Win/Loss Review causes/evidence. Managers review valuable negotiations and viable proposals, never force dates. Weekly pipeline, aging, slippage, forecast, gap, margin and capacity review. CRO/Finance approve limits and priority. Four-week PRT schedule is an estimate, not a commitment.
 
-Dashboard em três níveis: CRO (bookings, target validado, previsão/intervalos, gap, cenário); gestor (coortes, aging, slippage, conversão e filas); vendedor (tarefas, evidências faltantes, risco, próximo passo). BI analítico complementa o CRM para séries históricas e cenários. [Dashboard brief](../business-analysis/dashboard-brief.md).
+Three dashboard levels: CRO bookings/approved target/forecast/gap/scenario; manager cohorts/aging/slippage/conversion/queues; seller tasks/missing evidence/risk/next step. Analytical BI complements CRM historical series and scenarios. See [dashboard brief](../business-analysis/dashboard-brief.md).
 
-## 8. Homologação, rollout e rollback
+## 8. Validation, rollout and rollback
 
-- Inventário prévio de pipelines, propriedades, workflows, integrações, permissões e assinatura. Backup de configuração e amostra de registros.
-- Ambiente de teste/sandbox ou grupo controlado, conforme disponibilidade. Testes de contrato, nulos, duplicatas, idempotência, retries, regra de etapa via UI/API/importação, reentrada, ganho/perda, atualização de score e reconciliação de valores.
-- Piloto com população/comparação definida antes da execução; medir conversão dentro do trimestre, valor ganho, atividades, capacidade, pipeline futuro e descontos/margem; controlar mix e amostras. Não estimar causalidade por simples antes/depois.
-- Aprovação por CRO, Finance, Sales e RevOps. Rollback: desabilitar novas automações, interromper write-back, restaurar configuração e dados autorizados preservando histórico; verificar tarefas e registros.
-- Não lançar em produção antes do aceite. Reavaliar restrição e gap periodicamente. A hipótese H2 pode ser refutada e demandar outra solução.
+Inventory pipeline, properties, workflows, integrations, permissions and subscription; backup configuration and sample records. Test in sandbox or controlled group: contracts, nulls, duplicates, idempotency, retries, stage rules in UI/API/import, reenrollment, win/loss, score updates and value reconciliation. Define comparison population before pilot; measure quarterly conversion, value won, activities, capacity, future pipeline, discounts/margin, controlling mix and sample. Simple before/after does not establish causality. CRO/Finance/Sales/RevOps approve. Rollback: disable new automations, stop write-back, restore authorized configuration/data preserving history, verify tasks and records. Do not deploy before acceptance. Reassess constraint and gap; H2 may be refuted.
 
-## 9. Decisão econômica
+## 9. Economic decision
 
-Gap cenário Q2 = 208.140. O cenário +15 p.p. nos 27 deals recentes produz aproximadamente 235.538 adicionais mantendo premissas, não retorno garantido. Revisar primeiro as 9 negociações due, depois as demais elegíveis. Manter aquisição habitual; decisão incremental exige CAC, margem, capacidade e tempo de retorno. Não há custos ou licenças confirmados; nenhuma estimativa de ROI foi declarada.
+Q2 scenario gap 208,140. +15 pp on 27 recent deals implies about 235,538 incremental value at fixed assumptions, not guaranteed return. Review nine due negotiations first. Maintain baseline acquisition; incremental decision requires CAC, margin, capacity and payback. No confirmed costs or license; no ROI estimate.
 
-**Referência:** [LTP completo](README.md), [árvores](trees.json), notebooks 04–07. A arquitetura usa Revenue Architecture/SPICED e RFI como adaptação; detalhes de funcionalidades HubSpot devem ser confirmados nas documentações oficiais e no portal no momento do projeto.
+References: [LTP](README.md), [trees](trees.json), notebooks 04–07. Revenue Architecture/SPICED and RFI adapted to this case. Confirm HubSpot capabilities in official documentation and portal before implementation.

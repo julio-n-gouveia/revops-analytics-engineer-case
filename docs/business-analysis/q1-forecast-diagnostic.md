@@ -1,122 +1,65 @@
-# Q1 2025 — Diagnóstico inicial do forecast
+# Q1 2025: initial forecast diagnosis
 
-## Pergunta executiva
+## Executive question
 
-O que comprometeu a previsibilidade do forecast de bookings no primeiro trimestre?
+What compromised bookings forecast predictability in Q1?
 
-## Resposta curta
+Only eight of the 22 realized bookings-proxy wins came from the original Q1 due cohort. Four initial Best Case Negotiation deals were marked Closed Lost. Seven open deals had reported dates pushed past Q1. These signals support a forecast-calibration hypothesis, not a proven operational cause.
 
-A coorte inicialmente prevista para fechar em Q1 apresentava baixa maturidade e baixa sustentação no forecast. Apenas 8 dos 22 bookings proxy realizados no trimestre vieram dessa coorte. Quatro oportunidades classificadas como Best Case e em Negotiation no corte inicial foram marcadas como Closed Lost. Sete oportunidades abertas tiveram a data prevista deslocada para depois do trimestre.
+## Scope
 
-Esses sinais sustentam uma hipótese de baixa calibração do forecast. Ainda não identificam, sozinhos, a causa operacional.
+January 1–March 31, 2025. Proxy: Closed Won, reported close_date in quarter, deal_amount, distinct deal_id. Confirm with Finance; currency unspecified.
 
-## Escopo e regra de bookings
-
-Período: 01/01/2025 a 31/03/2025.
-
-Proxy adotado:
-- deal_stage = Closed Won;
-- close_date dentro do trimestre;
-- deal_amount como valor;
-- deal_id distinto como unidade.
-
-O proxy precisa ser confirmado com o negócio. A moeda não está documentada.
-
-## Evidências
-
-### Bookings realizados
-
-| Período | Ganhos | Bookings proxy |
+| Period | Wins | Bookings proxy |
 |---|---:|---:|
-| Q1 2024 | 6 | 463.147 |
-| Q1 2025 | 22 | 949.347 |
+| Q1 2024 | 6 | 463,147 |
+| Q1 2025 | 22 | 949,347 |
 
-O proxy cresceu aproximadamente 105% contra Q1 2024. Portanto, o relato de miss de 18% não representa uma queda absoluta de bookings contra o mesmo trimestre do ano anterior; representa um desvio contra uma previsão ou meta.
+The proxy grew approximately 105% year over year. The reported miss is against forecast/target, not an absolute year-over-year decline.
 
-### Posição inicial do forecast
+## Initial forecast
 
-Corte: 30/12/2024. População: oportunidades cujo close_date observado no corte estava em Q1 2025.
+Cutoff December 30, 2024; open deals with observed close date in Q1.
 
-| Indicador | Resultado |
+| Metric | Result |
 |---|---:|
-| Oportunidades na coorte | 85 |
-| Valor bruto observado | 4.857.615 |
+| Cohort | 85 |
+| Gross value | 4,857,615 |
 | Pipeline | 66 |
 | Best Case | 19 |
 | Commit | 0 |
-| Prospecting + Qualification | 66 (77,6%) |
+| Prospecting + Qualification | 66 (77.6%) |
 
-O valor bruto da coorte não deve ser interpretado como forecast ponderado. Não há probabilidades oficiais documentadas para as categorias.
+Gross value is not weighted forecast; no documented category probabilities.
 
-### Origem dos bookings realizados
-
-| Origem | Oportunidades | Bookings proxy | Participação |
+| Win origin | Count | Value | Share |
 |---|---:|---:|---:|
-| Na coorte inicial de Q1 | 8 | 286.309 | 30,2% |
-| Fora da coorte inicial | 14 | 663.038 | 69,8% |
-| Total | 22 | 949.347 | 100,0% |
+| Initial cohort | 8 | 286,309 | 30.2% |
+| Outside cohort | 14 | 663,038 | 69.8% |
+| Total | 22 | 949,347 | 100% |
 
-Entre os 14 ganhos fora da coorte:
-- 10 foram criados depois do corte de 30/12 e somaram 452.038;
-- 4 já existiam no corte, mas tinham outra data prevista, e somaram 211.000.
+Of the 14 outside-cohort wins, ten created after cutoff contributed 452,038 and four existing deals with other expected dates contributed 211,000.
 
-### Perdas na coorte
+## Loss, slippage and freshness
 
-Sete oportunidades da coorte estavam marcadas como Closed Lost e tinham close_date no Q1 na metadata disponível. O valor inicial dessas oportunidades somava 735.157.
+Seven cohort opportunities marked Closed Lost with Q1 reported close date total 735,157 at initial cutoff; four initial Best Case negotiations account for 646,220 (87.9%). Metadata cannot identify the exact loss event or cause. Seven observed open opportunities moved beyond Q1: 305,564 at cutoff, 295,542 at last observation.
 
-Quatro delas estavam em Negotiation e Best Case no corte de 30/12. O valor inicial somava 646.220, ou 87,9% do valor inicial das sete oportunidades.
-
-A metadata não contém histórico completo de mudança de estágio. Portanto, a análise não determina o instante exato da perda nem seu motivo.
-
-### Slippage
-
-Sete oportunidades ainda abertas tiveram a última close_date observada movida para depois do fim do Q1.
-
-| Medida | Valor |
+| Freshness measure | Result |
 |---|---:|
-| Valor no corte inicial | 305.564 |
-| Valor na última observação | 295.542 |
-| Oportunidades | 7 |
+| Initial cohort | 85 |
+| Observed exactly March 31 | 10 |
+| Median last-observation age | 49 days |
+| Maximum age | 91 days |
+| Last observed open | 69 |
+| Last open observation >7 days | 58 |
+| Last open observation >30 days | 47 |
 
-### Frescor dos snapshots
+Unequal freshness precludes an exact March 31 pipeline view.
 
-| Medida | Resultado |
-|---|---:|
-| Coorte inicial | 85 |
-| Observadas exatamente em 31/03 | 10 |
-| Idade mediana da última observação | 49 dias |
-| Idade máxima | 91 dias |
-| Abertas na última observação disponível | 69 |
-| Abertas com observação acima de 7 dias | 58 |
-| Abertas com observação acima de 30 dias | 47 |
+## Provisional diagnosis and benchmark
 
-A distribuição de estágio no fim do trimestre é uma reconstrução com frescor desigual. Não deve ser apresentada como retrato exato de 31/03.
+Low initial maturity, Best Case losses, date slippage, reliance on outside-cohort wins and low observability suggest calibration risk. Historical Q2–Q4 2024 due-cohort rates: Prospecting 2/99; Qualification 5/51; Proposal 7/23; Negotiation 7/13. Stage-adjusted expected wins approximately 10.7 vs eight observed. Small samples, repeated observations, no causal attribution. Notebook 04 evaluates separate non-additive financial counterfactuals.
 
-## Diagnóstico provisório
+## Reconcile the reported 18%
 
-As evidências apontam para:
-1. baixa maturidade da coorte inicialmente prevista para fechar;
-2. classificação de Best Case em oportunidades que não se converteram;
-3. deslocamento de datas previstas para além do trimestre;
-4. dependência relevante de bookings originados fora da coorte inicial;
-5. baixa observabilidade de parte do pipeline devido à defasagem dos snapshots.
-
-A hipótese principal é baixa calibração do forecast. Ainda não há evidência suficiente para atribuir causalidade a um vendedor, etapa específica ou falha de execução.
-
-## Reconciliação dos 18%
-
-O valor bruto de targets de Q1 2025 é 588.904.091,85 e não reconcilia com os bookings proxy nem com o miss de 18% informado pelo CRO. A hipótese alternativa de crescimento trimestral de 15% não está validada como regra oficial e não deve ser usada para calcular atingimento.
-
-O percentual de 18% permanece uma informação do briefing, não um resultado reproduzido a partir da tabela de targets.
-
-## Próxima investigação
-
-### Funnel Conversion + Stage Aging
-
-Responder:
-- quantas oportunidades avançam entre etapas;
-- onde ocorre a maior perda de volume e valor;
-- quanto tempo as oportunidades permanecem em cada etapa;
-- como conversão e aging variam por responsável e segmento.
-
-Como os snapshots são semanais, o tempo em etapa será uma estimativa por intervalo observado, com limitações de censura e transições não observadas.
+Raw Q1 2025 targets total 588,904,091.85 and do not reconcile with proxy bookings or the reported miss. The 15% quarterly growth alternative is not an approved business rule. The 18% remains a briefing statement rather than an independently reconstructed result. Investigate funnel transitions, loss concentration, aging, owner/segment and operational evidence next.
