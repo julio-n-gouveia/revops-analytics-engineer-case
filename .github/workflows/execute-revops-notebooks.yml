@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - lean-layer-en
       - data-modeling
       - project-architecture-business-analysis
       - business-analysis-funnel-aging
