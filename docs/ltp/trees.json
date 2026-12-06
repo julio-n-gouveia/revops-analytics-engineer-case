@@ -5,57 +5,57 @@
   "trees": [
     {
       "id": "io-map",
-      "title": "01 · IO Map — estado desejado",
-      "caption": "Lógica de necessidade: para atingir o nó superior, os requisitos inferiores precisam estar satisfeitos. Escopo: aquisição até bookings, não lucro corporativo.",
+      "title": "01 · IO Map — desired state",
+      "caption": "Necessity logic: to achieve the upper node, the lower requirements must be met. Scope: acquisition through bookings, not corporate profit.",
       "rows": [
         [
           {
             "id": "G",
-            "label": "G01 | Bookings crescentes, previsíveis e sustentáveis",
+            "label": "G01 | Growing, predictable and sustainable bookings",
             "kind": "goal"
           }
         ],
         [
           {
             "id": "F1",
-            "label": "FCS01 | Pipeline suficiente",
+            "label": "FCS01 | Sufficient pipeline",
             "kind": "condition"
           },
           {
             "id": "F2",
-            "label": "FCS02 | Conversão eficiente",
+            "label": "FCS02 | Efficient conversion",
             "kind": "condition"
           },
           {
             "id": "F3",
-            "label": "FCS03 | Forecast confiável",
+            "label": "FCS03 | Reliable forecast",
             "kind": "condition"
           },
           {
             "id": "F4",
-            "label": "FCS04 | Controle operacional",
+            "label": "FCS04 | Operational control",
             "kind": "condition"
           }
         ],
         [
           {
             "id": "N1",
-            "label": "Volume, aderência, valor e maturidade compatíveis",
+            "label": "Suitable volume, fit, value and maturity",
             "kind": "condition"
           },
           {
             "id": "N2",
-            "label": "Avanço no prazo, impedimentos tratados, fechamento viável",
+            "label": "Timely progression, barriers addressed, viable closing",
             "kind": "condition"
           },
           {
             "id": "N3",
-            "label": "Metas validadas, datas realistas, probabilidades calibradas",
+            "label": "Validated targets, realistic dates, calibrated probabilities",
             "kind": "condition"
           },
           {
             "id": "N4",
-            "label": "Dados tempestivos, capacidade e decisão em tempo hábil",
+            "label": "Timely data, capacity and timely decisions",
             "kind": "condition"
           }
         ]
@@ -113,71 +113,71 @@
     },
     {
       "id": "crt",
-      "title": "02 · CRT — realidade atual",
-      "caption": "Linhas tracejadas são hipóteses, não causalidade demonstrada. UDE05/06 são sinais relacionados, não causas de perdas comprovadas. O gap relatado depende da meta válida.",
+      "title": "02 · CRT — current reality",
+      "caption": "Dashed lines indicate hypotheses, not demonstrated causality. UDE05/06 are related signals, not proven causes of loss. The reported gap depends on a valid target.",
       "rows": [
         [
           {
             "id": "U1",
-            "label": "UDE01 | Q1: −18% informado pelo CRO",
+            "label": "UDE01 | Q1: −18% reported by the CRO",
             "kind": "reported"
           },
           {
             "id": "Q2",
-            "label": "Risco projetado Q2: −15,6% no cenário",
+            "label": "Q2 projected risk: −15.6% in scenario",
             "kind": "scenario"
           }
         ],
         [
           {
             "id": "U2",
-            "label": "UDE02 | 66/85 early stage no início de Q1",
+            "label": "UDE02 | 66/85 early stage at Q1 start",
             "kind": "fact"
           },
           {
             "id": "U3",
-            "label": "UDE03 | Proposal: 1/10 vs 7/23 ganhos históricos",
+            "label": "UDE03 | Proposal: 1/10 vs 7/23 historical wins",
             "kind": "fact"
           },
           {
             "id": "U4",
-            "label": "UDE04 | 4 perdas Best Case em Negotiation: 646.220 no corte",
+            "label": "UDE04 | 4 Best Case Negotiation losses: 646,220 at cutoff",
             "kind": "fact"
           }
         ],
         [
           {
             "id": "H3",
-            "label": "H03 | Maturidade/prazo insuficientemente validados",
+            "label": "H03 | Maturity and timing insufficiently validated",
             "kind": "hypothesis"
           },
           {
             "id": "H4",
-            "label": "H04 | Impedimentos de compra não resolvidos a tempo",
+            "label": "H04 | Buying barriers not resolved in time",
             "kind": "hypothesis"
           },
           {
             "id": "H5",
-            "label": "H05 | Riscos identificados tardiamente",
+            "label": "H05 | Risks identified too late",
             "kind": "hypothesis"
           }
         ],
         [
           {
             "id": "H2",
-            "label": "H02 | Sistema não assegura avanço com evidências de compra (causa crítica candidata)",
+            "label": "H02 | System does not ensure progression based on buying evidence (candidate critical cause)",
             "kind": "hypothesis"
           }
         ],
         [
           {
             "id": "U5",
-            "label": "UDE05 | 69,8% do valor de Q1 fora da coorte inicial",
+            "label": "UDE05 | 69.8% of Q1 value outside initial cohort",
             "kind": "fact"
           },
           {
             "id": "U6",
-            "label": "UDE06 | 365/445 últimos estados abertos >30 dias em 09/06",
+            "label": "UDE06 | 365/445 last open states >30 days old on Jun 9",
             "kind": "fact"
           }
         ]
@@ -247,62 +247,62 @@
           "from": "U5",
           "to": "H2",
           "kind": "evidence",
-          "label": "investigar"
+          "label": "investigate"
         },
         {
           "from": "U6",
           "to": "H2",
           "kind": "evidence",
-          "label": "investigar"
+          "label": "investigate"
         },
         {
           "from": "U2",
           "to": "Q2",
           "kind": "hypothesis",
-          "label": "risco recorrente"
+          "label": "recurring risk"
         }
       ]
     },
     {
       "id": "ec",
-      "title": "03 · EC — conflito candidato",
-      "caption": "Lógica de necessidade. D e D' só são incompatíveis se disputarem o mesmo recurso limitado. Não se comprovou essa política no cliente.",
+      "title": "03 · EC — candidate conflict",
+      "caption": "Necessity logic. D and D' are incompatible only if they compete for the same scarce resource. This policy has not been confirmed at the client.",
       "rows": [
         [
           {
             "id": "A",
-            "label": "A | Atingir bookings de modo sustentável",
+            "label": "A | Achieve bookings sustainably",
             "kind": "goal"
           }
         ],
         [
           {
             "id": "B",
-            "label": "B | Volume suficiente de oportunidades",
+            "label": "B | Sufficient opportunity volume",
             "kind": "condition"
           },
           {
             "id": "C",
-            "label": "C | Aproveitar capacidade e recursos existentes",
+            "label": "C | Make effective use of existing capacity and resources",
             "kind": "condition"
           }
         ],
         [
           {
             "id": "D",
-            "label": "D | Recursos incrementais para aquisição",
+            "label": "D | Incremental resources for acquisition",
             "kind": "hypothesis"
           },
           {
             "id": "DP",
-            "label": "D' | Recursos incrementais para conversão",
+            "label": "D' | Incremental resources for conversion",
             "kind": "hypothesis"
           }
         ],
         [
           {
             "id": "I",
-            "label": "INJ01 | Manter aquisição habitual; priorizar recuperação e decidir expansão pelo gap residual",
+            "label": "INJ01 | Maintain baseline acquisition; prioritize recovery and decide expansion based on residual gap",
             "kind": "injection"
           }
         ]
@@ -336,13 +336,13 @@
           "from": "D",
           "to": "DP",
           "kind": "conflict",
-          "label": "conflito a validar"
+          "label": "conflict to validate"
         },
         {
           "from": "I",
           "to": "D",
           "kind": "proposed",
-          "label": "questiona premissa"
+          "label": "challenges assumption"
         },
         {
           "from": "I",
@@ -354,76 +354,76 @@
     },
     {
       "id": "frt",
-      "title": "04 · FRT — realidade futura",
-      "caption": "As conexões são prospectivas e condicionadas. Previsão mais confiável apoia decisões, não produz bookings diretamente. E significa condições conjuntas; não garantia.",
+      "title": "04 · FRT — future reality",
+      "caption": "Prospective, conditional connections. More reliable forecasting supports decisions; it does not directly generate bookings. AND means joint conditions, not a guarantee.",
       "rows": [
         [
           {
             "id": "DE1",
-            "label": "DE01 | Bookings atingem meta validada",
+            "label": "DE01 | Bookings meet validated target",
             "kind": "goal"
           },
           {
             "id": "DE5",
-            "label": "DE05/06 | Forecast e estado comercial mais confiáveis",
+            "label": "DE05/06 | More reliable forecast and commercial status",
             "kind": "goal"
           }
         ],
         [
           {
             "id": "V",
-            "label": "Valor incremental suficiente, sem sacrificar margem",
+            "label": "Sufficient incremental value without sacrificing margin",
             "kind": "condition"
           },
           {
             "id": "F",
-            "label": "Risco e gap detectados em tempo hábil",
+            "label": "Risk and gap detected in time",
             "kind": "condition"
           }
         ],
         [
           {
             "id": "DE2",
-            "label": "DE02/03 | Maturidade verificável e avanço eficiente",
+            "label": "DE02/03 | Verifiable maturity and efficient progression",
             "kind": "desired"
           },
           {
             "id": "DE4",
-            "label": "DE04 | Menos perdas evitáveis",
+            "label": "DE04 | Fewer avoidable losses",
             "kind": "desired"
           },
           {
             "id": "OBS",
-            "label": "Estado do comprador e oportunidades observável",
+            "label": "Observable buyer and opportunity status",
             "kind": "desired"
           }
         ],
         [
           {
             "id": "I1",
-            "label": "INJ01 | Prioridade por potencial de fechamento",
+            "label": "INJ01 | Priority by closing potential",
             "kind": "injection"
           },
           {
             "id": "I2",
-            "label": "INJ02 | Avanço por evidência de compra",
+            "label": "INJ02 | Progression based on buying evidence",
             "kind": "injection"
           },
           {
             "id": "I3",
-            "label": "INJ03 | Impedimentos conhecidos e tratados",
+            "label": "INJ03 | Barriers identified and addressed",
             "kind": "injection"
           },
           {
             "id": "I4",
-            "label": "INJ04 | Forecast calibrado e monitorado",
+            "label": "INJ04 | Forecast calibrated and monitored",
             "kind": "injection"
           }
         ],
         [
           {
             "id": "C",
-            "label": "Condições conjuntas: demanda, oferta, capacidade, adesão, prazo viável; aquisição e margem preservadas",
+            "label": "Joint conditions: demand, offer, capacity, adoption, viable timing; acquisition and margin preserved",
             "kind": "condition"
           }
         ]
@@ -517,74 +517,74 @@
     },
     {
       "id": "nbr",
-      "title": "05 · NBR — ramos negativos e prevenção",
-      "caption": "Riscos prospectivos; as injeções preventivas integram a solução, não são opcionais.",
+      "title": "05 · NBR — negative branches and prevention",
+      "caption": "Prospective risks; preventive injections are integral to the solution, not optional.",
       "rows": [
         [
           {
             "id": "R1",
-            "label": "NBR01 | Pipeline futuro enfraquece",
+            "label": "NBR01 | Future pipeline weakens",
             "kind": "risk"
           },
           {
             "id": "R2",
-            "label": "NBR02 | Margem se deteriora",
+            "label": "NBR02 | Margin deteriorates",
             "kind": "risk"
           },
           {
             "id": "R3",
-            "label": "NBR03 | Capacidade comercial se reduz",
+            "label": "NBR03 | Selling capacity declines",
             "kind": "risk"
           }
         ],
         [
           {
             "id": "M1",
-            "label": "Early stage perde atenção",
+            "label": "Early stages receive less attention",
             "kind": "hypothesis"
           },
           {
             "id": "M2",
-            "label": "Descontos excessivos",
+            "label": "Excessive discounts",
             "kind": "hypothesis"
           },
           {
             "id": "M3",
-            "label": "Burocracia de registro",
+            "label": "Administrative burden",
             "kind": "hypothesis"
           }
         ],
         [
           {
             "id": "S1",
-            "label": "Prioridade ao fechamento",
+            "label": "Priority on closing",
             "kind": "injection"
           },
           {
             "id": "S2",
-            "label": "Pressão pelo gap",
+            "label": "Pressure to close the gap",
             "kind": "injection"
           },
           {
             "id": "S3",
-            "label": "Regras mais rigorosas",
+            "label": "Stricter rules",
             "kind": "injection"
           }
         ],
         [
           {
             "id": "P1",
-            "label": "Preservar aquisição, qualificação e nutrição",
+            "label": "Preserve acquisition, qualification and nurturing",
             "kind": "guardrail"
           },
           {
             "id": "P2",
-            "label": "Limites de margem e aprovação Finance",
+            "label": "Margin thresholds and Finance approval",
             "kind": "guardrail"
           },
           {
             "id": "P3",
-            "label": "Evidência mínima, automação e capacidade monitorada",
+            "label": "Minimum evidence, automation and capacity monitoring",
             "kind": "guardrail"
           }
         ]
@@ -630,77 +630,77 @@
           "from": "P1",
           "to": "M1",
           "kind": "trim",
-          "label": "previne"
+          "label": "prevents"
         },
         {
           "from": "P2",
           "to": "M2",
           "kind": "trim",
-          "label": "previne"
+          "label": "prevents"
         },
         {
           "from": "P3",
           "to": "M3",
           "kind": "trim",
-          "label": "previne"
+          "label": "prevents"
         }
       ]
     },
     {
       "id": "prt",
-      "title": "06 · PRT — implantação estratégica",
-      "caption": "Dependências propostas de necessidade/precedência. Validação de metas, auditoria e recuperação podem começar em paralelo.",
+      "title": "06 · PRT — strategic implementation",
+      "caption": "Proposed necessity and precedence dependencies. Target validation, audit and recovery can start in parallel.",
       "rows": [
         [
           {
             "id": "O",
-            "label": "OBJ01 | Governança comercial em operação e recuperação iniciada",
+            "label": "OBJ01 | Commercial governance operating and recovery initiated",
             "kind": "goal"
           }
         ],
         [
           {
             "id": "IO6",
-            "label": "IO06 | Planos de fechamento elegíveis em execução",
+            "label": "IO06 | Eligible closing plans underway",
             "kind": "condition"
           },
           {
             "id": "IO7",
-            "label": "IO07 | Processo homologado em piloto",
+            "label": "IO07 | Process validated in pilot",
             "kind": "condition"
           },
           {
             "id": "IO8",
-            "label": "IO08 | Forecast homologado e rotina semanal",
+            "label": "IO08 | Forecast validated and weekly review established",
             "kind": "condition"
           }
         ],
         [
           {
             "id": "IO5",
-            "label": "IO05 | Capacidade e donos alinhados",
+            "label": "IO05 | Capacity and owners aligned",
             "kind": "condition"
           },
           {
             "id": "IO4",
-            "label": "IO04 | Critérios de avanço aprovados",
+            "label": "IO04 | Progression criteria approved",
             "kind": "condition"
           },
           {
             "id": "IO1",
-            "label": "IO01 | Metas validadas",
+            "label": "IO01 | Targets validated",
             "kind": "condition"
           }
         ],
         [
           {
             "id": "IO2",
-            "label": "IO02 | Pipeline reconciliado",
+            "label": "IO02 | Pipeline reconciled",
             "kind": "condition"
           },
           {
             "id": "IO3",
-            "label": "IO03 | Motivos de perda e impedimentos investigados",
+            "label": "IO03 | Loss reasons and barriers investigated",
             "kind": "condition"
           }
         ]
@@ -776,68 +776,68 @@
     },
     {
       "id": "prt-hubspot",
-      "title": "07 · PRT técnica — HubSpot",
-      "caption": "Blueprint candidato. Licença e instância real não verificadas; critérios e controles dependem de homologação.",
+      "title": "07 · Technical PRT — HubSpot",
+      "caption": "Candidate blueprint. License and real portal not verified; criteria and controls depend on approval.",
       "rows": [
         [
           {
             "id": "O",
-            "label": "HubSpot operacional integrado à camada analítica",
+            "label": "Operational HubSpot integrated with analytics layer",
             "kind": "goal"
           }
         ],
         [
           {
             "id": "T8",
-            "label": "IO-T08 | Piloto aprovado, rollback e guardrails",
+            "label": "IO-T08 | Pilot approved, rollback and guardrails",
             "kind": "condition"
           }
         ],
         [
           {
             "id": "T5",
-            "label": "IO-T05 | Workflows preventivos",
+            "label": "IO-T05 | Preventive workflows",
             "kind": "condition"
           },
           {
             "id": "T7",
-            "label": "IO-T07 | Playbooks e adoção",
+            "label": "IO-T07 | Playbooks and adoption",
             "kind": "condition"
           },
           {
             "id": "T6",
-            "label": "IO-T06 | Forecast e metas reconciliados",
+            "label": "IO-T06 | Forecast and targets reconciled",
             "kind": "condition"
           }
         ],
         [
           {
             "id": "T4",
-            "label": "IO-T04 | Deal Health instrumentado",
+            "label": "IO-T04 | Deal Health instrumented",
             "kind": "condition"
           },
           {
             "id": "T3",
-            "label": "IO-T03 | Pipeline governado por evidências",
+            "label": "IO-T03 | Evidence-based pipeline governance",
             "kind": "condition"
           }
         ],
         [
           {
             "id": "T2",
-            "label": "IO-T02 | Propriedades e semântica aprovadas",
+            "label": "IO-T02 | Properties and semantics approved",
             "kind": "condition"
           },
           {
             "id": "T1",
-            "label": "IO-T01 | Identidades e fontes reconciliadas",
+            "label": "IO-T01 | Identities and sources reconciled",
             "kind": "condition"
           }
         ],
         [
           {
             "id": "P",
-            "label": "Acesso, licença, sponsor, permissões e segurança",
+            "label": "Access, license, sponsor, permissions and security",
             "kind": "condition"
           }
         ]
@@ -925,49 +925,49 @@
     },
     {
       "id": "architecture",
-      "title": "08 · Arquitetura de operação e dados",
-      "caption": "Fluxo de dados proposto, não dependência causal. Setas representam o sentido de integração. O warehouse do case não é arquitetura de produção homologada.",
+      "title": "08 · Operational and data architecture",
+      "caption": "Proposed data flow, not causal dependencies. Arrows indicate integration direction. The case warehouse is not a validated production architecture.",
       "rows": [
         [
           {
             "id": "CRM",
-            "label": "HubSpot | Deals, owners, atividades, evidências",
+            "label": "HubSpot | Deals, owners, activities, evidence",
             "kind": "injection"
           }
         ],
         [
           {
             "id": "ETL",
-            "label": "API + n8n/Python | extração incremental, eventos, reconciliação",
+            "label": "API + n8n/Python | Incremental extraction, events, reconciliation",
             "kind": "condition"
           },
           {
             "id": "SYNC",
-            "label": "Write-back idempotente | propriedades analíticas versionadas",
+            "label": "Idempotent write-back | Versioned analytical properties",
             "kind": "condition"
           }
         ],
         [
           {
             "id": "DATA",
-            "label": "Bronze → Silver → Gold | DuckDB, SQL, histórico",
+            "label": "Bronze → Silver → Gold | DuckDB, SQL, history",
             "kind": "condition"
           },
           {
             "id": "MODEL",
-            "label": "Python | risco, probabilidade no horizonte, expected bookings",
+            "label": "Python | Risk, horizon-specific probability, expected bookings",
             "kind": "condition"
           }
         ],
         [
           {
             "id": "BI",
-            "label": "BI analítico | geração futura, cenários e backtest",
+            "label": "Analytical BI | Future generation, scenarios and backtest",
             "kind": "desired"
           },
           {
             "id": "OPS",
-            "label": "Dashboards CRM, tarefas, playbooks e forecast nativo",
+            "label": "CRM dashboards, tasks, playbooks and native forecast",
             "kind": "desired"
           }
         ]
@@ -1019,42 +1019,42 @@
     },
     {
       "id": "est-diagnostic",
-      "title": "09 · EST — diagnóstico executivo",
-      "caption": "Condensação da CRT. 69,8% é sinal de composição e previsibilidade, não perda adicional. Q2 é cenário prospectivo separado.",
+      "title": "09 · EST — executive diagnosis",
+      "caption": "Condensed CRT. 69.8% indicates composition and predictability, not incremental losses. Q2 is a separate prospective scenario.",
       "rows": [
         [
           {
             "id": "U",
-            "label": "Q1: −18% relatado pelo CRO",
+            "label": "Q1: −18% reported by the CRO",
             "kind": "reported"
           },
           {
             "id": "F",
-            "label": "Q2: risco de 15,6% abaixo da meta hipotética",
+            "label": "Q2: risk of 15.6% below hypothetical target",
             "kind": "scenario"
           }
         ],
         [
           {
             "id": "A",
-            "label": "77,6% early stage no corte de Q1",
+            "label": "77.6% early stage at Q1 cutoff",
             "kind": "fact"
           },
           {
             "id": "B",
-            "label": "4 negociações perdidas: 646 mil no corte",
+            "label": "4 lost negotiations: 646K at cutoff",
             "kind": "fact"
           },
           {
             "id": "C",
-            "label": "69,8% bookings fora da coorte inicial",
+            "label": "69.8% of bookings value outside initial cohort",
             "kind": "fact"
           }
         ],
         [
           {
             "id": "H",
-            "label": "Governança de maturidade e riscos possivelmente insuficiente (H2)",
+            "label": "Potentially insufficient maturity and risk governance (H2)",
             "kind": "hypothesis"
           }
         ]
@@ -1100,56 +1100,56 @@
     },
     {
       "id": "est-solution",
-      "title": "10 · EST — decisão executiva",
-      "caption": "Condensação da FRT. Recuperação do gap é cenário, não promessa; o forecast apoia a ação. Guardrails preservam desempenho sistêmico.",
+      "title": "10 · EST — executive decision",
+      "caption": "Condensed FRT. Closing the gap is a scenario, not a promise; the forecast supports action. Guardrails preserve systemic performance.",
       "rows": [
         [
           {
             "id": "D1",
-            "label": "Objetivo: recuperar gap de 208 mil (cenário Q2)",
+            "label": "Goal: close the 208K gap (Q2 scenario)",
             "kind": "goal"
           },
           {
             "id": "D2",
-            "label": "Gestão comercial mais previsível",
+            "label": "More predictable commercial management",
             "kind": "goal"
           }
         ],
         [
           {
             "id": "A",
-            "label": "Maior conversão no prazo, se intervenções eficazes",
+            "label": "Higher within-period conversion if interventions work",
             "kind": "desired"
           },
           {
             "id": "B",
-            "label": "Melhor visibilidade de maturidade e riscos",
+            "label": "Better visibility of maturity and risks",
             "kind": "desired"
           }
         ],
         [
           {
             "id": "I1",
-            "label": "Priorizar deals maduros e tratar impedimentos",
+            "label": "Prioritize mature deals and address barriers",
             "kind": "injection"
           },
           {
             "id": "I2",
-            "label": "Avanço por evidências + forecast calibrado",
+            "label": "Evidence-based progression + calibrated forecast",
             "kind": "injection"
           }
         ],
         [
           {
             "id": "T",
-            "label": "HubSpot + dados: critérios, score, workflows, playbooks, monitoramento",
+            "label": "HubSpot + data: criteria, score, workflows, playbooks, monitoring",
             "kind": "condition"
           }
         ],
         [
           {
             "id": "G",
-            "label": "Manter aquisição habitual, proteger margem e capacidade; testar em piloto",
+            "label": "Maintain baseline acquisition, protect margin and capacity; test in pilot",
             "kind": "guardrail"
           }
         ]
