@@ -1,5 +1,9 @@
 # RevOps Analytics Engineer Case Study
 
+## [Interactive case study · PT-BR](https://innovatech-revenue-case-presentatio.vercel.app/)
+
+Explore the forecast, negotiation losses and interactive closing scenario.
+
 Projeto de Analytics Engineering e Business Analytics aplicado ao pipeline comercial da Innovatech.
 
 ## Objetivo
